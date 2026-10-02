@@ -771,6 +771,58 @@ namespace winrt::impl
         }
         return winrt::Windows::Foundation::Collections::ValueSet{ result, take_ownership_from_abi };
     }
+    template <typename D> auto consume_Windows_Networking_Vpn_IVpnChannel7Preview<D>::SetErrorMessage(param::hstring const& message, uint32_t errCode) const
+    {
+        if constexpr (!std::is_same_v<D, winrt::Windows::Networking::Vpn::IVpnChannel7Preview>)
+        {
+            winrt::hresult _winrt_cast_result_code;
+            auto const _winrt_casted_result = impl::try_as_with_reason<winrt::Windows::Networking::Vpn::IVpnChannel7Preview, D const*>(static_cast<D const*>(this), _winrt_cast_result_code);
+            check_hresult(_winrt_cast_result_code);
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnChannel7Preview>**)&_winrt_casted_result;
+            check_hresult(_winrt_abi_type->SetErrorMessageWithDetails(*(void**)(&message), errCode));
+        }
+        else
+        {
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnChannel7Preview>**)this;
+            check_hresult(_winrt_abi_type->SetErrorMessageWithDetails(*(void**)(&message), errCode));
+        }
+    }
+    template <typename D> auto consume_Windows_Networking_Vpn_IVpnChannel7Preview<D>::ConnectionDetail() const
+    {
+        void* value{};
+        if constexpr (!std::is_same_v<D, winrt::Windows::Networking::Vpn::IVpnChannel7Preview>)
+        {
+            winrt::hresult _winrt_cast_result_code;
+            auto const _winrt_casted_result = impl::try_as_with_reason<winrt::Windows::Networking::Vpn::IVpnChannel7Preview, D const*>(static_cast<D const*>(this), _winrt_cast_result_code);
+            check_hresult(_winrt_cast_result_code);
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnChannel7Preview>**)&_winrt_casted_result;
+            check_hresult(_winrt_abi_type->get_ConnectionDetail(&value));
+        }
+        else
+        {
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnChannel7Preview>**)this;
+            check_hresult(_winrt_abi_type->get_ConnectionDetail(&value));
+        }
+        return winrt::Windows::Networking::Vpn::VpnConnectionDetailsPreview{ value, take_ownership_from_abi };
+    }
+    template <typename D> auto consume_Windows_Networking_Vpn_IVpnChannel7Preview<D>::DisconnectReason() const
+    {
+        winrt::Windows::Networking::Vpn::VpnDisconnectReasonPreview value{};
+        if constexpr (!std::is_same_v<D, winrt::Windows::Networking::Vpn::IVpnChannel7Preview>)
+        {
+            winrt::hresult _winrt_cast_result_code;
+            auto const _winrt_casted_result = impl::try_as_with_reason<winrt::Windows::Networking::Vpn::IVpnChannel7Preview, D const*>(static_cast<D const*>(this), _winrt_cast_result_code);
+            check_hresult(_winrt_cast_result_code);
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnChannel7Preview>**)&_winrt_casted_result;
+            check_hresult(_winrt_abi_type->get_DisconnectReason(reinterpret_cast<int32_t*>(&value)));
+        }
+        else
+        {
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnChannel7Preview>**)this;
+            check_hresult(_winrt_abi_type->get_DisconnectReason(reinterpret_cast<int32_t*>(&value)));
+        }
+        return value;
+    }
     template <typename D> auto consume_Windows_Networking_Vpn_IVpnChannelActivityEventArgs<D>::Type() const
     {
         winrt::Windows::Networking::Vpn::VpnChannelActivityEventType value{};
@@ -894,6 +946,42 @@ namespace winrt::impl
             auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnChannelStatics>**)this;
             check_hresult(_winrt_abi_type->ProcessEventAsync(*(void**)(&thirdPartyPlugIn), *(void**)(&event)));
         }
+    }
+    template <typename D> auto consume_Windows_Networking_Vpn_IVpnConnectionDetailsPreview<D>::Type() const
+    {
+        winrt::Windows::Networking::Vpn::VpnConnectionTypePreview value{};
+        if constexpr (!std::is_same_v<D, winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview>)
+        {
+            winrt::hresult _winrt_cast_result_code;
+            auto const _winrt_casted_result = impl::try_as_with_reason<winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview, D const*>(static_cast<D const*>(this), _winrt_cast_result_code);
+            check_hresult(_winrt_cast_result_code);
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview>**)&_winrt_casted_result;
+            check_hresult(_winrt_abi_type->get_Type(reinterpret_cast<int32_t*>(&value)));
+        }
+        else
+        {
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview>**)this;
+            check_hresult(_winrt_abi_type->get_Type(reinterpret_cast<int32_t*>(&value)));
+        }
+        return value;
+    }
+    template <typename D> auto consume_Windows_Networking_Vpn_IVpnConnectionDetailsPreview<D>::Attempt() const
+    {
+        uint32_t value{};
+        if constexpr (!std::is_same_v<D, winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview>)
+        {
+            winrt::hresult _winrt_cast_result_code;
+            auto const _winrt_casted_result = impl::try_as_with_reason<winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview, D const*>(static_cast<D const*>(this), _winrt_cast_result_code);
+            check_hresult(_winrt_cast_result_code);
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview>**)&_winrt_casted_result;
+            check_hresult(_winrt_abi_type->get_Attempt(&value));
+        }
+        else
+        {
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview>**)this;
+            check_hresult(_winrt_abi_type->get_Attempt(&value));
+        }
+        return value;
     }
     template <typename D> auto consume_Windows_Networking_Vpn_IVpnCredential<D>::PasskeyCredential() const
     {
@@ -2058,6 +2146,76 @@ namespace winrt::impl
         {
             auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnManagementAgent>**)this;
             check_hresult(_winrt_abi_type->DisconnectProfileAsync(*(void**)(&profile), &operation));
+        }
+        return winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Networking::Vpn::VpnManagementErrorStatus>{ operation, take_ownership_from_abi };
+    }
+    template <typename D> auto consume_Windows_Networking_Vpn_IVpnManagementAgent2Preview<D>::GetAlwaysOnActiveProfile() const
+    {
+        void* profile{};
+        if constexpr (!std::is_same_v<D, winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>)
+        {
+            winrt::hresult _winrt_cast_result_code;
+            auto const _winrt_casted_result = impl::try_as_with_reason<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview, D const*>(static_cast<D const*>(this), _winrt_cast_result_code);
+            check_hresult(_winrt_cast_result_code);
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>**)&_winrt_casted_result;
+            check_hresult(_winrt_abi_type->GetAlwaysOnActiveProfile(&profile));
+        }
+        else
+        {
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>**)this;
+            check_hresult(_winrt_abi_type->GetAlwaysOnActiveProfile(&profile));
+        }
+        return winrt::Windows::Networking::Vpn::IVpnProfile{ profile, take_ownership_from_abi };
+    }
+    template <typename D> auto consume_Windows_Networking_Vpn_IVpnManagementAgent2Preview<D>::GetAlwaysOnActiveProfileAsync() const
+    {
+        void* operation{};
+        if constexpr (!std::is_same_v<D, winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>)
+        {
+            winrt::hresult _winrt_cast_result_code;
+            auto const _winrt_casted_result = impl::try_as_with_reason<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview, D const*>(static_cast<D const*>(this), _winrt_cast_result_code);
+            check_hresult(_winrt_cast_result_code);
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>**)&_winrt_casted_result;
+            check_hresult(_winrt_abi_type->GetAlwaysOnActiveProfileAsync(&operation));
+        }
+        else
+        {
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>**)this;
+            check_hresult(_winrt_abi_type->GetAlwaysOnActiveProfileAsync(&operation));
+        }
+        return winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Networking::Vpn::IVpnProfile>{ operation, take_ownership_from_abi };
+    }
+    template <typename D> auto consume_Windows_Networking_Vpn_IVpnManagementAgent2Preview<D>::SetAlwaysOnActiveProfile(winrt::Windows::Networking::Vpn::IVpnProfile const& profile) const
+    {
+        if constexpr (!std::is_same_v<D, winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>)
+        {
+            winrt::hresult _winrt_cast_result_code;
+            auto const _winrt_casted_result = impl::try_as_with_reason<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview, D const*>(static_cast<D const*>(this), _winrt_cast_result_code);
+            check_hresult(_winrt_cast_result_code);
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>**)&_winrt_casted_result;
+            check_hresult(_winrt_abi_type->SetAlwaysOnActiveProfile(*(void**)(&profile)));
+        }
+        else
+        {
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>**)this;
+            check_hresult(_winrt_abi_type->SetAlwaysOnActiveProfile(*(void**)(&profile)));
+        }
+    }
+    template <typename D> auto consume_Windows_Networking_Vpn_IVpnManagementAgent2Preview<D>::SetAlwaysOnActiveProfileAsync(winrt::Windows::Networking::Vpn::IVpnProfile const& profile) const
+    {
+        void* operation{};
+        if constexpr (!std::is_same_v<D, winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>)
+        {
+            winrt::hresult _winrt_cast_result_code;
+            auto const _winrt_casted_result = impl::try_as_with_reason<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview, D const*>(static_cast<D const*>(this), _winrt_cast_result_code);
+            check_hresult(_winrt_cast_result_code);
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>**)&_winrt_casted_result;
+            check_hresult(_winrt_abi_type->SetAlwaysOnActiveProfileAsync(*(void**)(&profile), &operation));
+        }
+        else
+        {
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>**)this;
+            check_hresult(_winrt_abi_type->SetAlwaysOnActiveProfileAsync(*(void**)(&profile), &operation));
         }
         return winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Networking::Vpn::VpnManagementErrorStatus>{ operation, take_ownership_from_abi };
     }
@@ -4248,6 +4406,34 @@ namespace winrt::impl
 #endif
 #ifndef WINRT_LEAN_AND_MEAN
     template <typename D>
+    struct produce<D, winrt::Windows::Networking::Vpn::IVpnChannel7Preview> : produce_base<D, winrt::Windows::Networking::Vpn::IVpnChannel7Preview>
+    {
+        int32_t __stdcall SetErrorMessageWithDetails(void* message, uint32_t errCode) noexcept final try
+        {
+            typename D::abi_guard guard(this->shim());
+            this->shim().SetErrorMessage(*reinterpret_cast<hstring const*>(&message), errCode);
+            return 0;
+        }
+        catch (...) { return to_hresult(); }
+        int32_t __stdcall get_ConnectionDetail(void** value) noexcept final try
+        {
+            clear_abi(value);
+            typename D::abi_guard guard(this->shim());
+            *value = detach_from<winrt::Windows::Networking::Vpn::VpnConnectionDetailsPreview>(this->shim().ConnectionDetail());
+            return 0;
+        }
+        catch (...) { return to_hresult(); }
+        int32_t __stdcall get_DisconnectReason(int32_t* value) noexcept final try
+        {
+            typename D::abi_guard guard(this->shim());
+            *value = detach_from<winrt::Windows::Networking::Vpn::VpnDisconnectReasonPreview>(this->shim().DisconnectReason());
+            return 0;
+        }
+        catch (...) { return to_hresult(); }
+    };
+#endif
+#ifndef WINRT_LEAN_AND_MEAN
+    template <typename D>
     struct produce<D, winrt::Windows::Networking::Vpn::IVpnChannelActivityEventArgs> : produce_base<D, winrt::Windows::Networking::Vpn::IVpnChannelActivityEventArgs>
     {
         int32_t __stdcall get_Type(int32_t* value) noexcept final try
@@ -4327,6 +4513,26 @@ namespace winrt::impl
         }
         catch (...) { return to_hresult(); }
     };
+#ifndef WINRT_LEAN_AND_MEAN
+    template <typename D>
+    struct produce<D, winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview> : produce_base<D, winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview>
+    {
+        int32_t __stdcall get_Type(int32_t* value) noexcept final try
+        {
+            typename D::abi_guard guard(this->shim());
+            *value = detach_from<winrt::Windows::Networking::Vpn::VpnConnectionTypePreview>(this->shim().Type());
+            return 0;
+        }
+        catch (...) { return to_hresult(); }
+        int32_t __stdcall get_Attempt(uint32_t* value) noexcept final try
+        {
+            typename D::abi_guard guard(this->shim());
+            *value = detach_from<uint32_t>(this->shim().Attempt());
+            return 0;
+        }
+        catch (...) { return to_hresult(); }
+    };
+#endif
     template <typename D>
     struct produce<D, winrt::Windows::Networking::Vpn::IVpnCredential> : produce_base<D, winrt::Windows::Networking::Vpn::IVpnCredential>
     {
@@ -4942,6 +5148,43 @@ namespace winrt::impl
             clear_abi(operation);
             typename D::abi_guard guard(this->shim());
             *operation = detach_from<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Networking::Vpn::VpnManagementErrorStatus>>(this->shim().DisconnectProfileAsync(*reinterpret_cast<winrt::Windows::Networking::Vpn::IVpnProfile const*>(&profile)));
+            return 0;
+        }
+        catch (...) { return to_hresult(); }
+    };
+#endif
+#ifndef WINRT_LEAN_AND_MEAN
+    template <typename D>
+    struct produce<D, winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview> : produce_base<D, winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>
+    {
+        int32_t __stdcall GetAlwaysOnActiveProfile(void** profile) noexcept final try
+        {
+            clear_abi(profile);
+            typename D::abi_guard guard(this->shim());
+            *profile = detach_from<winrt::Windows::Networking::Vpn::IVpnProfile>(this->shim().GetAlwaysOnActiveProfile());
+            return 0;
+        }
+        catch (...) { return to_hresult(); }
+        int32_t __stdcall GetAlwaysOnActiveProfileAsync(void** operation) noexcept final try
+        {
+            clear_abi(operation);
+            typename D::abi_guard guard(this->shim());
+            *operation = detach_from<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Networking::Vpn::IVpnProfile>>(this->shim().GetAlwaysOnActiveProfileAsync());
+            return 0;
+        }
+        catch (...) { return to_hresult(); }
+        int32_t __stdcall SetAlwaysOnActiveProfile(void* profile) noexcept final try
+        {
+            typename D::abi_guard guard(this->shim());
+            this->shim().SetAlwaysOnActiveProfile(*reinterpret_cast<winrt::Windows::Networking::Vpn::IVpnProfile const*>(&profile));
+            return 0;
+        }
+        catch (...) { return to_hresult(); }
+        int32_t __stdcall SetAlwaysOnActiveProfileAsync(void* profile, void** operation) noexcept final try
+        {
+            clear_abi(operation);
+            typename D::abi_guard guard(this->shim());
+            *operation = detach_from<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Networking::Vpn::VpnManagementErrorStatus>>(this->shim().SetAlwaysOnActiveProfileAsync(*reinterpret_cast<winrt::Windows::Networking::Vpn::IVpnProfile const*>(&profile)));
             return 0;
         }
         catch (...) { return to_hresult(); }
@@ -6005,11 +6248,13 @@ namespace std
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnChannel4> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnChannel5> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnChannel6> : winrt::impl::hash_base {};
+    template<> struct hash<winrt::Windows::Networking::Vpn::IVpnChannel7Preview> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnChannelActivityEventArgs> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnChannelActivityStateChangedArgs> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnChannelConfiguration> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnChannelConfiguration2> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnChannelStatics> : winrt::impl::hash_base {};
+    template<> struct hash<winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnCredential> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnCustomCheckBox> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnCustomComboBox> : winrt::impl::hash_base {};
@@ -6031,6 +6276,7 @@ namespace std
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnInterfaceId> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnInterfaceIdFactory> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnManagementAgent> : winrt::impl::hash_base {};
+    template<> struct hash<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnNamespaceAssignment> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnNamespaceInfo> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::IVpnNamespaceInfoFactory> : winrt::impl::hash_base {};
@@ -6060,6 +6306,7 @@ namespace std
     template<> struct hash<winrt::Windows::Networking::Vpn::VpnChannelActivityEventArgs> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::VpnChannelActivityStateChangedArgs> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::VpnChannelConfiguration> : winrt::impl::hash_base {};
+    template<> struct hash<winrt::Windows::Networking::Vpn::VpnConnectionDetailsPreview> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::VpnCredential> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::VpnCustomCheckBox> : winrt::impl::hash_base {};
     template<> struct hash<winrt::Windows::Networking::Vpn::VpnCustomComboBox> : winrt::impl::hash_base {};

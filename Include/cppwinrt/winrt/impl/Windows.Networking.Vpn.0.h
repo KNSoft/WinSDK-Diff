@@ -66,6 +66,15 @@ WINRT_EXPORT namespace winrt::Windows::Networking::Vpn
         Retrying = 0x1,
         UseForSingleSignIn = 0x2,
     };
+    enum class VpnConnectionTypePreview : int32_t
+    {
+        NoConnection = 0,
+        PlatformUXInitiated = 1,
+        ApiInitiated = 2,
+        Auto = 3,
+        FastReconnect = 4,
+        PluginCrashReconnect = 5,
+    };
     enum class VpnCredentialType : int32_t
     {
         UsernamePassword = 0,
@@ -80,6 +89,22 @@ WINRT_EXPORT namespace winrt::Windows::Networking::Vpn
     {
         Send = 0,
         Receive = 1,
+    };
+    enum class VpnDisconnectReasonPreview : int32_t
+    {
+        Unknown = 0,
+        NotDisconnected = 1,
+        PlatformUXInitiated = 2,
+        ApiInitiated = 3,
+        Standby = 4,
+        NetworkFailure = 5,
+        ServiceStop = 6,
+        UserLogOff = 7,
+        Shutdown = 8,
+        PluginUninstall = 9,
+        CaptivePortalDetected = 10,
+        AppTriggerDisconnect = 11,
+        EnteredTrustedNetwork = 12,
     };
     enum class VpnDomainNameType : int32_t
     {
@@ -149,11 +174,13 @@ WINRT_EXPORT namespace winrt::Windows::Networking::Vpn
     struct IVpnChannel4;
     struct IVpnChannel5;
     struct IVpnChannel6;
+    struct IVpnChannel7Preview;
     struct IVpnChannelActivityEventArgs;
     struct IVpnChannelActivityStateChangedArgs;
     struct IVpnChannelConfiguration;
     struct IVpnChannelConfiguration2;
     struct IVpnChannelStatics;
+    struct IVpnConnectionDetailsPreview;
     struct IVpnCredential;
     struct IVpnCustomCheckBox;
     struct IVpnCustomComboBox;
@@ -175,6 +202,7 @@ WINRT_EXPORT namespace winrt::Windows::Networking::Vpn
     struct IVpnInterfaceId;
     struct IVpnInterfaceIdFactory;
     struct IVpnManagementAgent;
+    struct IVpnManagementAgent2Preview;
     struct IVpnNamespaceAssignment;
     struct IVpnNamespaceInfo;
     struct IVpnNamespaceInfoFactory;
@@ -204,6 +232,7 @@ WINRT_EXPORT namespace winrt::Windows::Networking::Vpn
     struct VpnChannelActivityEventArgs;
     struct VpnChannelActivityStateChangedArgs;
     struct VpnChannelConfiguration;
+    struct VpnConnectionDetailsPreview;
     struct VpnCredential;
     struct VpnCustomCheckBox;
     struct VpnCustomComboBox;
@@ -242,11 +271,13 @@ namespace winrt::impl
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnChannel4>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnChannel5>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnChannel6>{ using type = interface_category; };
+    template <> struct category<winrt::Windows::Networking::Vpn::IVpnChannel7Preview>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnChannelActivityEventArgs>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnChannelActivityStateChangedArgs>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnChannelConfiguration>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnChannelConfiguration2>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnChannelStatics>{ using type = interface_category; };
+    template <> struct category<winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnCredential>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnCustomCheckBox>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnCustomComboBox>{ using type = interface_category; };
@@ -268,6 +299,7 @@ namespace winrt::impl
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnInterfaceId>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnInterfaceIdFactory>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnManagementAgent>{ using type = interface_category; };
+    template <> struct category<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnNamespaceAssignment>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnNamespaceInfo>{ using type = interface_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::IVpnNamespaceInfoFactory>{ using type = interface_category; };
@@ -297,6 +329,7 @@ namespace winrt::impl
     template <> struct category<winrt::Windows::Networking::Vpn::VpnChannelActivityEventArgs>{ using type = class_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::VpnChannelActivityStateChangedArgs>{ using type = class_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::VpnChannelConfiguration>{ using type = class_category; };
+    template <> struct category<winrt::Windows::Networking::Vpn::VpnConnectionDetailsPreview>{ using type = class_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::VpnCredential>{ using type = class_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::VpnCustomCheckBox>{ using type = class_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::VpnCustomComboBox>{ using type = class_category; };
@@ -329,8 +362,10 @@ namespace winrt::impl
     template <> struct category<winrt::Windows::Networking::Vpn::VpnAuthenticationMethod>{ using type = enum_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::VpnChannelActivityEventType>{ using type = enum_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::VpnChannelRequestCredentialsOptions>{ using type = enum_category; };
+    template <> struct category<winrt::Windows::Networking::Vpn::VpnConnectionTypePreview>{ using type = enum_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::VpnCredentialType>{ using type = enum_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::VpnDataPathType>{ using type = enum_category; };
+    template <> struct category<winrt::Windows::Networking::Vpn::VpnDisconnectReasonPreview>{ using type = enum_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::VpnDomainNameType>{ using type = enum_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::VpnIPProtocol>{ using type = enum_category; };
     template <> struct category<winrt::Windows::Networking::Vpn::VpnManagementConnectionStatus>{ using type = enum_category; };
@@ -343,6 +378,7 @@ namespace winrt::impl
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnChannelActivityEventArgs> = L"Windows.Networking.Vpn.VpnChannelActivityEventArgs";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnChannelActivityStateChangedArgs> = L"Windows.Networking.Vpn.VpnChannelActivityStateChangedArgs";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnChannelConfiguration> = L"Windows.Networking.Vpn.VpnChannelConfiguration";
+    template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnConnectionDetailsPreview> = L"Windows.Networking.Vpn.VpnConnectionDetailsPreview";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnCredential> = L"Windows.Networking.Vpn.VpnCredential";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnCustomCheckBox> = L"Windows.Networking.Vpn.VpnCustomCheckBox";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnCustomComboBox> = L"Windows.Networking.Vpn.VpnCustomComboBox";
@@ -375,8 +411,10 @@ namespace winrt::impl
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnAuthenticationMethod> = L"Windows.Networking.Vpn.VpnAuthenticationMethod";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnChannelActivityEventType> = L"Windows.Networking.Vpn.VpnChannelActivityEventType";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnChannelRequestCredentialsOptions> = L"Windows.Networking.Vpn.VpnChannelRequestCredentialsOptions";
+    template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnConnectionTypePreview> = L"Windows.Networking.Vpn.VpnConnectionTypePreview";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnCredentialType> = L"Windows.Networking.Vpn.VpnCredentialType";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnDataPathType> = L"Windows.Networking.Vpn.VpnDataPathType";
+    template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnDisconnectReasonPreview> = L"Windows.Networking.Vpn.VpnDisconnectReasonPreview";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnDomainNameType> = L"Windows.Networking.Vpn.VpnDomainNameType";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnIPProtocol> = L"Windows.Networking.Vpn.VpnIPProtocol";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::VpnManagementConnectionStatus> = L"Windows.Networking.Vpn.VpnManagementConnectionStatus";
@@ -391,11 +429,13 @@ namespace winrt::impl
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnChannel4> = L"Windows.Networking.Vpn.IVpnChannel4";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnChannel5> = L"Windows.Networking.Vpn.IVpnChannel5";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnChannel6> = L"Windows.Networking.Vpn.IVpnChannel6";
+    template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnChannel7Preview> = L"Windows.Networking.Vpn.IVpnChannel7Preview";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnChannelActivityEventArgs> = L"Windows.Networking.Vpn.IVpnChannelActivityEventArgs";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnChannelActivityStateChangedArgs> = L"Windows.Networking.Vpn.IVpnChannelActivityStateChangedArgs";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnChannelConfiguration> = L"Windows.Networking.Vpn.IVpnChannelConfiguration";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnChannelConfiguration2> = L"Windows.Networking.Vpn.IVpnChannelConfiguration2";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnChannelStatics> = L"Windows.Networking.Vpn.IVpnChannelStatics";
+    template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview> = L"Windows.Networking.Vpn.IVpnConnectionDetailsPreview";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnCredential> = L"Windows.Networking.Vpn.IVpnCredential";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnCustomCheckBox> = L"Windows.Networking.Vpn.IVpnCustomCheckBox";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnCustomComboBox> = L"Windows.Networking.Vpn.IVpnCustomComboBox";
@@ -417,6 +457,7 @@ namespace winrt::impl
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnInterfaceId> = L"Windows.Networking.Vpn.IVpnInterfaceId";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnInterfaceIdFactory> = L"Windows.Networking.Vpn.IVpnInterfaceIdFactory";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnManagementAgent> = L"Windows.Networking.Vpn.IVpnManagementAgent";
+    template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview> = L"Windows.Networking.Vpn.IVpnManagementAgent2Preview";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnNamespaceAssignment> = L"Windows.Networking.Vpn.IVpnNamespaceAssignment";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnNamespaceInfo> = L"Windows.Networking.Vpn.IVpnNamespaceInfo";
     template <> inline constexpr auto& name_v<winrt::Windows::Networking::Vpn::IVpnNamespaceInfoFactory> = L"Windows.Networking.Vpn.IVpnNamespaceInfoFactory";
@@ -448,11 +489,13 @@ namespace winrt::impl
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnChannel4>{ 0xD7266EDE,0x2937,0x419D,{ 0x95,0x70,0x48,0x6A,0xEB,0xB8,0x18,0x03 } }; // D7266EDE-2937-419D-9570-486AEBB81803
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnChannel5>{ 0xDE7A0992,0x8384,0x4FBC,{ 0x88,0x2C,0x1F,0xD2,0x31,0x24,0xCD,0x3B } }; // DE7A0992-8384-4FBC-882C-1FD23124CD3B
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnChannel6>{ 0x55843696,0xBD63,0x49C5,{ 0xAB,0xCA,0x5D,0xA7,0x78,0x85,0x55,0x1A } }; // 55843696-BD63-49C5-ABCA-5DA77885551A
+    template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnChannel7Preview>{ 0x19862972,0xF14B,0x406B,{ 0xBF,0x10,0xF7,0x2E,0xE3,0x23,0x77,0x1B } }; // 19862972-F14B-406B-BF10-F72EE323771B
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnChannelActivityEventArgs>{ 0xA36C88F2,0xAFDC,0x4775,{ 0x85,0x5D,0xD4,0xAC,0x0A,0x35,0xFC,0x55 } }; // A36C88F2-AFDC-4775-855D-D4AC0A35FC55
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnChannelActivityStateChangedArgs>{ 0x3D750565,0xFDC0,0x4BBE,{ 0xA2,0x3B,0x45,0xFF,0xFC,0x6D,0x97,0xA1 } }; // 3D750565-FDC0-4BBE-A23B-45FFFC6D97A1
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnChannelConfiguration>{ 0x0E2DDCA2,0x2012,0x4FE4,{ 0xB1,0x79,0x8C,0x65,0x2C,0x6D,0x10,0x7E } }; // 0E2DDCA2-2012-4FE4-B179-8C652C6D107E
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnChannelConfiguration2>{ 0xF30B574C,0x7824,0x471C,{ 0xA1,0x18,0x63,0xDB,0xC9,0x3A,0xE4,0xC7 } }; // F30B574C-7824-471C-A118-63DBC93AE4C7
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnChannelStatics>{ 0x88EB062D,0xE818,0x4FFD,{ 0x98,0xA6,0x36,0x3E,0x37,0x36,0xC9,0x5D } }; // 88EB062D-E818-4FFD-98A6-363E3736C95D
+    template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview>{ 0xBBD3E70B,0x1AB8,0x49C9,{ 0x9F,0xB1,0xDC,0x78,0x56,0x40,0x58,0xD4 } }; // BBD3E70B-1AB8-49C9-9FB1-DC78564058D4
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnCredential>{ 0xB7E78AF3,0xA46D,0x404B,{ 0x87,0x29,0x18,0x32,0x52,0x28,0x53,0xAC } }; // B7E78AF3-A46D-404B-8729-1832522853AC
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnCustomCheckBox>{ 0x43878753,0x03C5,0x4E61,{ 0x93,0xD7,0xA9,0x57,0x71,0x4C,0x42,0x82 } }; // 43878753-03C5-4E61-93D7-A957714C4282
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnCustomComboBox>{ 0x9A24158E,0xDBA1,0x4C6F,{ 0x82,0x70,0xDC,0xF3,0xC9,0x76,0x1C,0x4C } }; // 9A24158E-DBA1-4C6F-8270-DCF3C9761C4C
@@ -474,6 +517,7 @@ namespace winrt::impl
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnInterfaceId>{ 0x9E2DDCA2,0x1712,0x4CE4,{ 0xB1,0x79,0x8C,0x65,0x2C,0x6D,0x10,0x11 } }; // 9E2DDCA2-1712-4CE4-B179-8C652C6D1011
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnInterfaceIdFactory>{ 0x9E2DDCA2,0x1712,0x4CE4,{ 0xB1,0x79,0x8C,0x65,0x2C,0x6D,0x10,0x00 } }; // 9E2DDCA2-1712-4CE4-B179-8C652C6D1000
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnManagementAgent>{ 0x193696CD,0xA5C4,0x4ABE,{ 0x85,0x2B,0x78,0x5B,0xE4,0xCB,0x3E,0x34 } }; // 193696CD-A5C4-4ABE-852B-785BE4CB3E34
+    template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>{ 0x73791CC7,0xACD7,0x491B,{ 0x8B,0xED,0xE9,0xA1,0x7C,0x34,0x33,0xDA } }; // 73791CC7-ACD7-491B-8BED-E9A17C3433DA
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnNamespaceAssignment>{ 0xD7F7DB18,0x307D,0x4C0E,{ 0xBD,0x62,0x8F,0xA2,0x70,0xBB,0xAD,0xD6 } }; // D7F7DB18-307D-4C0E-BD62-8FA270BBADD6
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnNamespaceInfo>{ 0x30EDFB43,0x444F,0x44C5,{ 0x81,0x67,0xA3,0x5A,0x91,0xF1,0xAF,0x94 } }; // 30EDFB43-444F-44C5-8167-A35A91F1AF94
     template <> inline constexpr guid guid_v<winrt::Windows::Networking::Vpn::IVpnNamespaceInfoFactory>{ 0xCB3E951A,0xB0CE,0x442B,{ 0xAC,0xBB,0x5F,0x99,0xB2,0x02,0xC3,0x1C } }; // CB3E951A-B0CE-442B-ACBB-5F99B202C31C
@@ -503,6 +547,7 @@ namespace winrt::impl
     template <> struct default_interface<winrt::Windows::Networking::Vpn::VpnChannelActivityEventArgs>{ using type = winrt::Windows::Networking::Vpn::IVpnChannelActivityEventArgs; };
     template <> struct default_interface<winrt::Windows::Networking::Vpn::VpnChannelActivityStateChangedArgs>{ using type = winrt::Windows::Networking::Vpn::IVpnChannelActivityStateChangedArgs; };
     template <> struct default_interface<winrt::Windows::Networking::Vpn::VpnChannelConfiguration>{ using type = winrt::Windows::Networking::Vpn::IVpnChannelConfiguration; };
+    template <> struct default_interface<winrt::Windows::Networking::Vpn::VpnConnectionDetailsPreview>{ using type = winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview; };
     template <> struct default_interface<winrt::Windows::Networking::Vpn::VpnCredential>{ using type = winrt::Windows::Networking::Vpn::IVpnCredential; };
     template <> struct default_interface<winrt::Windows::Networking::Vpn::VpnCustomCheckBox>{ using type = winrt::Windows::Networking::Vpn::IVpnCustomCheckBox; };
     template <> struct default_interface<winrt::Windows::Networking::Vpn::VpnCustomComboBox>{ using type = winrt::Windows::Networking::Vpn::IVpnCustomComboBox; };
@@ -617,6 +662,15 @@ namespace winrt::impl
             virtual int32_t __stdcall ActivateForeground(void*, void*, void**) noexcept = 0;
         };
     };
+    template <> struct abi<winrt::Windows::Networking::Vpn::IVpnChannel7Preview>
+    {
+        struct WINRT_IMPL_NOVTABLE type : inspectable_abi
+        {
+            virtual int32_t __stdcall SetErrorMessageWithDetails(void*, uint32_t) noexcept = 0;
+            virtual int32_t __stdcall get_ConnectionDetail(void**) noexcept = 0;
+            virtual int32_t __stdcall get_DisconnectReason(int32_t*) noexcept = 0;
+        };
+    };
     template <> struct abi<winrt::Windows::Networking::Vpn::IVpnChannelActivityEventArgs>
     {
         struct WINRT_IMPL_NOVTABLE type : inspectable_abi
@@ -652,6 +706,14 @@ namespace winrt::impl
         struct WINRT_IMPL_NOVTABLE type : inspectable_abi
         {
             virtual int32_t __stdcall ProcessEventAsync(void*, void*) noexcept = 0;
+        };
+    };
+    template <> struct abi<winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview>
+    {
+        struct WINRT_IMPL_NOVTABLE type : inspectable_abi
+        {
+            virtual int32_t __stdcall get_Type(int32_t*) noexcept = 0;
+            virtual int32_t __stdcall get_Attempt(uint32_t*) noexcept = 0;
         };
     };
     template <> struct abi<winrt::Windows::Networking::Vpn::IVpnCredential>
@@ -845,6 +907,16 @@ namespace winrt::impl
             virtual int32_t __stdcall ConnectProfileAsync(void*, void**) noexcept = 0;
             virtual int32_t __stdcall ConnectProfileWithPasswordCredentialAsync(void*, void*, void**) noexcept = 0;
             virtual int32_t __stdcall DisconnectProfileAsync(void*, void**) noexcept = 0;
+        };
+    };
+    template <> struct abi<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>
+    {
+        struct WINRT_IMPL_NOVTABLE type : inspectable_abi
+        {
+            virtual int32_t __stdcall GetAlwaysOnActiveProfile(void**) noexcept = 0;
+            virtual int32_t __stdcall GetAlwaysOnActiveProfileAsync(void**) noexcept = 0;
+            virtual int32_t __stdcall SetAlwaysOnActiveProfile(void*) noexcept = 0;
+            virtual int32_t __stdcall SetAlwaysOnActiveProfileAsync(void*, void**) noexcept = 0;
         };
     };
     template <> struct abi<winrt::Windows::Networking::Vpn::IVpnNamespaceAssignment>
@@ -1202,6 +1274,17 @@ namespace winrt::impl
         template <typename D> using type = consume_Windows_Networking_Vpn_IVpnChannel6<D>;
     };
     template <typename D>
+    struct consume_Windows_Networking_Vpn_IVpnChannel7Preview
+    {
+        auto SetErrorMessage(param::hstring const& message, uint32_t errCode) const;
+        [[nodiscard]] auto ConnectionDetail() const;
+        [[nodiscard]] auto DisconnectReason() const;
+    };
+    template <> struct consume<winrt::Windows::Networking::Vpn::IVpnChannel7Preview>
+    {
+        template <typename D> using type = consume_Windows_Networking_Vpn_IVpnChannel7Preview<D>;
+    };
+    template <typename D>
     struct consume_Windows_Networking_Vpn_IVpnChannelActivityEventArgs
     {
         [[nodiscard]] auto Type() const;
@@ -1247,6 +1330,16 @@ namespace winrt::impl
     template <> struct consume<winrt::Windows::Networking::Vpn::IVpnChannelStatics>
     {
         template <typename D> using type = consume_Windows_Networking_Vpn_IVpnChannelStatics<D>;
+    };
+    template <typename D>
+    struct consume_Windows_Networking_Vpn_IVpnConnectionDetailsPreview
+    {
+        [[nodiscard]] auto Type() const;
+        [[nodiscard]] auto Attempt() const;
+    };
+    template <> struct consume<winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview>
+    {
+        template <typename D> using type = consume_Windows_Networking_Vpn_IVpnConnectionDetailsPreview<D>;
     };
     template <typename D>
     struct consume_Windows_Networking_Vpn_IVpnCredential
@@ -1482,6 +1575,18 @@ namespace winrt::impl
     template <> struct consume<winrt::Windows::Networking::Vpn::IVpnManagementAgent>
     {
         template <typename D> using type = consume_Windows_Networking_Vpn_IVpnManagementAgent<D>;
+    };
+    template <typename D>
+    struct consume_Windows_Networking_Vpn_IVpnManagementAgent2Preview
+    {
+        auto GetAlwaysOnActiveProfile() const;
+        auto GetAlwaysOnActiveProfileAsync() const;
+        auto SetAlwaysOnActiveProfile(winrt::Windows::Networking::Vpn::IVpnProfile const& profile) const;
+        auto SetAlwaysOnActiveProfileAsync(winrt::Windows::Networking::Vpn::IVpnProfile const& profile) const;
+    };
+    template <> struct consume<winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>
+    {
+        template <typename D> using type = consume_Windows_Networking_Vpn_IVpnManagementAgent2Preview<D>;
     };
     template <typename D>
     struct consume_Windows_Networking_Vpn_IVpnNamespaceAssignment

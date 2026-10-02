@@ -1687,6 +1687,24 @@ namespace winrt::impl
         }
         return value;
     }
+    template <typename D> auto consume_Windows_Management_Update_IWindowsSoftwareUpdateProvider<D>::ProviderIdentity() const
+    {
+        void* value{};
+        if constexpr (!std::is_same_v<D, winrt::Windows::Management::Update::IWindowsSoftwareUpdateProvider>)
+        {
+            winrt::hresult _winrt_cast_result_code;
+            auto const _winrt_casted_result = impl::try_as_with_reason<winrt::Windows::Management::Update::IWindowsSoftwareUpdateProvider, D const*>(static_cast<D const*>(this), _winrt_cast_result_code);
+            check_hresult(_winrt_cast_result_code);
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Management::Update::IWindowsSoftwareUpdateProvider>**)&_winrt_casted_result;
+            check_hresult(_winrt_abi_type->get_ProviderIdentity(&value));
+        }
+        else
+        {
+            auto const _winrt_abi_type = *(abi_t<winrt::Windows::Management::Update::IWindowsSoftwareUpdateProvider>**)this;
+            check_hresult(_winrt_abi_type->get_ProviderIdentity(&value));
+        }
+        return winrt::Windows::Management::Update::WindowsSoftwareUpdateIdentity{ value, take_ownership_from_abi };
+    }
     template <typename D> auto consume_Windows_Management_Update_IWindowsSoftwareUpdateProvider<D>::Properties() const
     {
         void* value{};
@@ -5257,6 +5275,14 @@ namespace winrt::impl
         {
             typename D::abi_guard guard(this->shim());
             *value = detach_from<winrt::Windows::Management::Update::WindowsSoftwareUpdateProviderRegistrationType>(this->shim().RegistrationType());
+            return 0;
+        }
+        catch (...) { return to_hresult(); }
+        int32_t __stdcall get_ProviderIdentity(void** value) noexcept final try
+        {
+            clear_abi(value);
+            typename D::abi_guard guard(this->shim());
+            *value = detach_from<winrt::Windows::Management::Update::WindowsSoftwareUpdateIdentity>(this->shim().ProviderIdentity());
             return 0;
         }
         catch (...) { return to_hresult(); }

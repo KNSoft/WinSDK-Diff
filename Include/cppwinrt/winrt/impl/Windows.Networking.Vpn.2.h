@@ -19,10 +19,12 @@ WINRT_EXPORT namespace winrt::Windows::Networking::Vpn
         VpnAppId(winrt::Windows::Networking::Vpn::VpnAppIdType const& type, param::hstring const& value);
     };
     struct WINRT_IMPL_EMPTY_BASES VpnChannel : winrt::Windows::Networking::Vpn::IVpnChannel,
-        impl::require<VpnChannel, winrt::Windows::Networking::Vpn::IVpnChannel2, winrt::Windows::Networking::Vpn::IVpnChannel4, winrt::Windows::Networking::Vpn::IVpnChannel5, winrt::Windows::Networking::Vpn::IVpnChannel6>
+        impl::require<VpnChannel, winrt::Windows::Networking::Vpn::IVpnChannel2, winrt::Windows::Networking::Vpn::IVpnChannel4, winrt::Windows::Networking::Vpn::IVpnChannel5, winrt::Windows::Networking::Vpn::IVpnChannel6, winrt::Windows::Networking::Vpn::IVpnChannel7Preview>
     {
         VpnChannel(std::nullptr_t) noexcept {}
         VpnChannel(void* ptr, take_ownership_from_abi_t) noexcept : winrt::Windows::Networking::Vpn::IVpnChannel(ptr, take_ownership_from_abi) {}
+        using winrt::Windows::Networking::Vpn::IVpnChannel::SetErrorMessage;
+        using impl::consume_t<VpnChannel, winrt::Windows::Networking::Vpn::IVpnChannel7Preview>::SetErrorMessage;
         using impl::consume_t<VpnChannel, winrt::Windows::Networking::Vpn::IVpnChannel2>::StartWithTrafficFilter;
         using impl::consume_t<VpnChannel, winrt::Windows::Networking::Vpn::IVpnChannel4>::StartWithTrafficFilter;
         static auto ProcessEventAsync(winrt::Windows::Foundation::IInspectable const& thirdPartyPlugIn, winrt::Windows::Foundation::IInspectable const& event);
@@ -42,6 +44,11 @@ WINRT_EXPORT namespace winrt::Windows::Networking::Vpn
     {
         VpnChannelConfiguration(std::nullptr_t) noexcept {}
         VpnChannelConfiguration(void* ptr, take_ownership_from_abi_t) noexcept : winrt::Windows::Networking::Vpn::IVpnChannelConfiguration(ptr, take_ownership_from_abi) {}
+    };
+    struct WINRT_IMPL_EMPTY_BASES VpnConnectionDetailsPreview : winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview
+    {
+        VpnConnectionDetailsPreview(std::nullptr_t) noexcept {}
+        VpnConnectionDetailsPreview(void* ptr, take_ownership_from_abi_t) noexcept : winrt::Windows::Networking::Vpn::IVpnConnectionDetailsPreview(ptr, take_ownership_from_abi) {}
     };
     struct WINRT_IMPL_EMPTY_BASES VpnCredential : winrt::Windows::Networking::Vpn::IVpnCredential
     {
@@ -132,7 +139,8 @@ WINRT_EXPORT namespace winrt::Windows::Networking::Vpn
         VpnInterfaceId(void* ptr, take_ownership_from_abi_t) noexcept : winrt::Windows::Networking::Vpn::IVpnInterfaceId(ptr, take_ownership_from_abi) {}
         explicit VpnInterfaceId(array_view<uint8_t const> address);
     };
-    struct WINRT_IMPL_EMPTY_BASES VpnManagementAgent : winrt::Windows::Networking::Vpn::IVpnManagementAgent
+    struct WINRT_IMPL_EMPTY_BASES VpnManagementAgent : winrt::Windows::Networking::Vpn::IVpnManagementAgent,
+        impl::require<VpnManagementAgent, winrt::Windows::Networking::Vpn::IVpnManagementAgent2Preview>
     {
         VpnManagementAgent(std::nullptr_t) noexcept {}
         VpnManagementAgent(void* ptr, take_ownership_from_abi_t) noexcept : winrt::Windows::Networking::Vpn::IVpnManagementAgent(ptr, take_ownership_from_abi) {}

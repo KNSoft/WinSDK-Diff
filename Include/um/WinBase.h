@@ -3563,6 +3563,8 @@ typedef enum _PROC_THREAD_ATTRIBUTE_NUM {
 #endif
 #if (NTDDI_VERSION >= NTDDI_WIN11_GE)
     ProcThreadAttributeContainmentConfiguration     = 33,
+    ProcThreadAttributeDesktopAppIdentityPolicy     = 34,
+    ProcThreadAttributeIsolationConfiguration       = 36,
 #endif
 } PROC_THREAD_ATTRIBUTE_NUM;
 #endif
@@ -3635,6 +3637,8 @@ typedef union _PROCESS_CREATION_SVE_VECTOR_LENGTH {
 #define PROC_THREAD_ATTRIBUTE_CONTAINMENT_CONFIGURATION \
     ProcThreadAttributeValue (ProcThreadAttributeContainmentConfiguration, FALSE, TRUE, FALSE)
 
+#define PROC_THREAD_ATTRIBUTE_ISOLATION_CONFIGURATION \
+    ProcThreadAttributeValue (ProcThreadAttributeIsolationConfiguration, FALSE, TRUE, FALSE)
 #endif
 
 #if (NTDDI_VERSION >= NTDDI_WIN11_DT)
@@ -3653,6 +3657,17 @@ typedef struct _PROCESS_CREATION_SME_VECTOR_LENGTH {
 
     ULONG Reserved;
 } PROCESS_CREATION_SME_VECTOR_LENGTH, *PPROCESS_CREATION_SME_VECTOR_LENGTH;
+
+//
+// Define Attribute for Desktop App Override
+//
+
+#define PROCESS_CREATION_DESKTOP_APP_IDENTITY_ENABLE  0x01
+#define PROCESS_CREATION_DESKTOP_APP_IDENTITY_DISABLE 0x02
+
+#define PROC_THREAD_ATTRIBUTE_DESKTOP_APP_IDENTITY_POLICY \
+    ProcThreadAttributeValue (ProcThreadAttributeDesktopAppIdentityPolicy, FALSE, TRUE, FALSE)
+
 
 #endif
 
@@ -5982,7 +5997,7 @@ typedef struct COPYFILE2_EXTENDED_PARAMETERS {
 // (constrains COPYFILE2_EXTENDED_PARAMETERS_V2 ioDesiredRate field).
 #define COPYFILE2_IO_RATE_MIN   512
 
-#if (NTDDI_VERSION >= NTDDI_WIN10_GE)
+#if (NTDDI_VERSION >= NTDDI_WIN11_GE)
 
 typedef struct _COPYFILE2_CREATE_OPLOCK_KEYS {
 
@@ -6037,7 +6052,7 @@ typedef struct COPYFILE2_EXTENDED_PARAMETERS_V2 {
   // CopyFile2 progress routine.
   LPPROGRESS_ROUTINE            pProgressRoutineOld;
 
-#if (NTDDI_VERSION >= NTDDI_WIN10_GE)
+#if (NTDDI_VERSION >= NTDDI_WIN11_GE)
 
   // optional oplock keys for opening the source file.
   PCOPYFILE2_CREATE_OPLOCK_KEYS SourceOplockKeys;
@@ -6045,12 +6060,12 @@ typedef struct COPYFILE2_EXTENDED_PARAMETERS_V2 {
   // reserved for future use; must be set to zero.
   PVOID                         reserved[6];
 
-#else // (NTDDI_VERSION >= NTDDI_WIN10_GE)
+#else // (NTDDI_VERSION >= NTDDI_WIN11_GE)
 
   // reserved for future use; must be set to zero
   PVOID                         reserved[7];
 
-#endif // (NTDDI_VERSION >= NTDDI_WIN10_GE)
+#endif // (NTDDI_VERSION >= NTDDI_WIN11_GE)
 #else // (NTDDI_VERSION < NTDDI_WIN11_GA)
 
   // reserved for future use; must be set to zero

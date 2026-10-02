@@ -481,7 +481,7 @@ namespace winrt::impl
     template <> inline constexpr guid guid_v<winrt::Windows::Management::Update::IWindowsSoftwareUpdateOptionalActionInfoFactory>{ 0x88D2FCC1,0x4791,0x51B6,{ 0xB9,0x88,0x96,0x6E,0xF9,0x3A,0x18,0x0B } }; // 88D2FCC1-4791-51B6-B988-966EF93A180B
     template <> inline constexpr guid guid_v<winrt::Windows::Management::Update::IWindowsSoftwareUpdateOptionalInfo>{ 0xA755841C,0xED10,0x5A3C,{ 0x85,0x26,0x3F,0xC1,0xFD,0x96,0x96,0x18 } }; // A755841C-ED10-5A3C-8526-3FC1FD969618
     template <> inline constexpr guid guid_v<winrt::Windows::Management::Update::IWindowsSoftwareUpdateOptionalInfoFactory>{ 0xBE28A884,0x5B20,0x5B8B,{ 0x96,0xA2,0x1C,0x52,0x8C,0x44,0x1A,0xCD } }; // BE28A884-5B20-5B8B-96A2-1C528C441ACD
-    template <> inline constexpr guid guid_v<winrt::Windows::Management::Update::IWindowsSoftwareUpdateProvider>{ 0xFD6F6D8C,0xC6FD,0x58E0,{ 0x94,0x9E,0xA3,0x44,0x71,0x7A,0x81,0x66 } }; // FD6F6D8C-C6FD-58E0-949E-A344717A8166
+    template <> inline constexpr guid guid_v<winrt::Windows::Management::Update::IWindowsSoftwareUpdateProvider>{ 0xB573A766,0x0C05,0x575A,{ 0xA9,0x48,0xDA,0x82,0xA5,0x9E,0x78,0x2B } }; // B573A766-0C05-575A-A948-DA82A59E782B
     template <> inline constexpr guid guid_v<winrt::Windows::Management::Update::IWindowsSoftwareUpdateProviderActionResult>{ 0xAFD92B50,0x6BB9,0x54DE,{ 0xBD,0xDA,0x9D,0xFB,0x6C,0xC1,0x7C,0x16 } }; // AFD92B50-6BB9-54DE-BDDA-9DFB6CC17C16
     template <> inline constexpr guid guid_v<winrt::Windows::Management::Update::IWindowsSoftwareUpdateProviderActionResultFactory>{ 0x0C002684,0x30C9,0x59E9,{ 0xB5,0x3F,0x88,0x46,0xA8,0x5D,0x2D,0xC6 } }; // 0C002684-30C9-59E9-B53F-8846A85D2DC6
     template <> inline constexpr guid guid_v<winrt::Windows::Management::Update::IWindowsSoftwareUpdateProviderFactory>{ 0xFC0D5FC4,0xE15E,0x5116,{ 0xB2,0xED,0xDB,0x0A,0x64,0x99,0x7F,0xFA } }; // FC0D5FC4-E15E-5116-B2ED-DB0A64997FFA
@@ -782,6 +782,7 @@ namespace winrt::impl
             virtual int32_t __stdcall get_PayloadFiles(void**) noexcept = 0;
             virtual int32_t __stdcall get_TrustState(int32_t*) noexcept = 0;
             virtual int32_t __stdcall get_RegistrationType(int32_t*) noexcept = 0;
+            virtual int32_t __stdcall get_ProviderIdentity(void**) noexcept = 0;
             virtual int32_t __stdcall get_Properties(void**) noexcept = 0;
             virtual int32_t __stdcall GetPropertyValue(void*, void**) noexcept = 0;
         };
@@ -1402,6 +1403,7 @@ namespace winrt::impl
         [[nodiscard]] auto PayloadFiles() const;
         [[nodiscard]] auto TrustState() const;
         [[nodiscard]] auto RegistrationType() const;
+        [[nodiscard]] auto ProviderIdentity() const;
         [[nodiscard]] auto Properties() const;
         auto GetPropertyValue(param::hstring const& name) const;
     };

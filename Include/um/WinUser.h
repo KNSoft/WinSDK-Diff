@@ -15807,8 +15807,6 @@ ChangeWindowMessageFilterEx(
 
 #endif /* WINVER >= 0x0601 */
 
-#if(WINVER >= 0x0601)
-#endif /* WINVER >= 0x0601 */
 
 #if(WINVER >= 0x0601)
 
