@@ -14,8 +14,7 @@ Abstract:
     - Universal Serial Bus Type-C Cable and Connector Specification Revision 1.2
     - Universal Serial Bus Power Delivery Specification Revision 2.0
     - Universal Serial Bus Power Delivery Specification Revision 3.0 (only for PPS PDO/RDO) 
-    - USB Type-C Connector System Software Interface [UCSI] Revision 1.0
-    - USB Type-C Connector System Software Interface [UCSI] Revision 1.1
+    - USB Type-C Connector System Software Interface [UCSI] Revision 1.0, 1.1, 1.2, 2.0, 2.1
 
 Environment:
 
@@ -55,13 +54,26 @@ typedef enum _USBC_PARTNER {
     UsbCPartnerDebugAccessory
 } USBC_PARTNER;
 
-typedef enum _USBC_TYPEC_OPERATING_MODE
+typedef enum _USBC_OPERATING_MODE
 {
     UsbCOperatingModeInvalid = 0x0,
     UsbCOperatingModeDfp = 0x1,
     UsbCOperatingModeUfp = 0x2,
-    UsbCOperatingModeDrp = 0x4
-} USBC_TYPEC_OPERATING_MODE;
+    UsbCOperatingModeDrp = 0x4,
+    UsbCOperatingModeRpOnly = 0x8,
+    UsbCOperatingModeRdOnly = 0x10,
+    UsbCOperatingModeAlternateMode = 0x20,
+    UsbCOperatingModeUSB = 0x40,    // Used when it's either USB2 or USB3.
+    UsbCOperatingModeUSB2 = 0x80,
+    UsbCOperatingModeUSB3 = 0x100,
+    UsbCOperatingModeUSB4 = 0x200,
+    UsbCOperatingModeEprSource = 0x400,
+    UsbCOperatingModeEprSink = 0x800
+} USBC_OPERATING_MODE;
+
+// USBC_TYPEC_OPERATING_MODE is deprecated by USBC_OPERATING_MODE.
+#define _USBC_TYPEC_OPERATING_MODE _USBC_OPERATING_MODE
+#define USBC_TYPEC_OPERATING_MODE USBC_OPERATING_MODE
 
 typedef enum _USBC_CURRENT {
     UsbCCurrentInvalid = 0x0,

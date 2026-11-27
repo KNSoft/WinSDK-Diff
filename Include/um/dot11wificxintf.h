@@ -176,23 +176,9 @@ extern "C" {
 //
 // Type defs and constants
 //
-typedef struct _WDI_MAC_ADDRESS
-{
-    UINT8 Address[6];
-} WDI_MAC_ADDRESS, *PWDI_MAC_ADDRESS;
-typedef const struct _WDI_MAC_ADDRESS * PCWDI_MAC_ADDRESS;
-
-typedef struct _MLO_LINK_INFO
-{
-    UINT32 LinkID;
-    WDI_MAC_ADDRESS StaLinkAddress;
-    WDI_MAC_ADDRESS APLinkAddress;
-} MLO_LINK_INFO, *PMLO_LINK_INFO;
-
 typedef UINT16 WDI_PORT_ID;
 
 #define WDI_PORT_ID_ADAPTER ((UINT16)-1) // special port id to represent adapter
-
 
 //
 // Indications, except ones for task command completion indications, has this special transaction Id
@@ -209,7 +195,28 @@ typedef struct _WDI_MESSAGE_HEADER
     UINT32  IhvSpecificId;
 } WDI_MESSAGE_HEADER, *PWDI_MESSAGE_HEADER;
 
+typedef enum _WDI_EXEMPTION_ACTION_TYPE
+{
+    WDI_EXEMPT_NO_EXEMPTION = 0,
+    WDI_EXEMPT_ALWAYS = 1,
+    WDI_EXEMPT_ON_KEY_MAPPING_KEY_UNAVAILABLE = 2,
+} WDI_EXEMPTION_ACTION_TYPE;
 
+typedef enum {
+    DiagnoseLevelNone               =0,
+    DiagnoseLevelHardwareRegisters  =1, // only device registers
+    DiagnoseLevelFirmwareImageDump  =2, // + firmware image dump
+    DiagnoseLevelDriverStateDump    =3  // + driver state dump
+} eDiagnoseLevel;
+
+// MAC address
+typedef struct _WDI_MAC_ADDRESS
+{
+    UINT8 Address[6];
+} WDI_MAC_ADDRESS, *PWDI_MAC_ADDRESS;
+typedef const struct _WDI_MAC_ADDRESS * PCWDI_MAC_ADDRESS;
+
+// P2P definitions
 typedef enum _WDI_OPERATION_MODE
 {
     WDI_OPERATION_MODE_STA = 0x01,
@@ -227,19 +234,13 @@ typedef struct _WDI_P2P_SERVICE_NAME_HASH
 } WDI_P2P_SERVICE_NAME_HASH, *PWDI_P2P_SERVICE_NAME_HASH;
 typedef const struct _WDI_P2P_SERVICE_NAME_HASH * PCWDI_P2P_SERVICE_NAME_HASH;
 
-typedef enum _WDI_EXEMPTION_ACTION_TYPE
+// MLO Link
+typedef struct _MLO_LINK_INFO
 {
-    WDI_EXEMPT_NO_EXEMPTION = 0,
-    WDI_EXEMPT_ALWAYS = 1,
-    WDI_EXEMPT_ON_KEY_MAPPING_KEY_UNAVAILABLE = 2,
-} WDI_EXEMPTION_ACTION_TYPE;
-
-typedef enum {
-    DiagnoseLevelNone               =0,
-    DiagnoseLevelHardwareRegisters  =1, // only device registers
-    DiagnoseLevelFirmwareImageDump  =2, // + firmware image dump
-    DiagnoseLevelDriverStateDump    =3  // + driver state dump
-} eDiagnoseLevel;
+    UINT32 LinkID;
+    WDI_MAC_ADDRESS StaLinkAddress;
+    WDI_MAC_ADDRESS APLinkAddress;
+} MLO_LINK_INFO, *PMLO_LINK_INFO;
 
 #include <pshpack1.h>
 

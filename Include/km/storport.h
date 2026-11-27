@@ -16880,6 +16880,7 @@ Return Value:
 typedef enum _STORPORT_QUERY_CONFIGURATION_TYPE {
     StorportQueryConfigurationD3 = 0,
     StorportQueryConfigurationNvmeIce,
+    StorportQueryConfigurationIsTunnelDevice,
     StorportQueryConfigurationMax
 } STORPORT_QUERY_CONFIGURATION_TYPE, *PSTORPORT_QUERY_CONFIGURATION_TYPE;
 

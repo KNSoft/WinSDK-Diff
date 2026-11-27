@@ -149,6 +149,30 @@ extern POBJECT_TYPE PsSiloContextNonPagedType;
 #endif
 #endif
 
+//
+// Allow [[nodiscard]] usage
+//
+
+#ifndef ATTRIBUTE_NODISCARD
+
+#if defined(__cplusplus) && defined(__has_cpp_attribute)
+#if __has_cpp_attribute(nodiscard) != 0
+#define ATTRIBUTE_NODISCARD [[nodiscard]]
+#endif
+#endif
+
+#if !defined(__cplusplus) && defined(__has_c_attribute)
+#if __has_c_attribute(nodiscard) != 0
+#define ATTRIBUTE_NODISCARD [[nodiscard]]
+#endif
+#endif
+
+#endif
+
+#ifndef ATTRIBUTE_NODISCARD
+#define ATTRIBUTE_NODISCARD
+#endif
+
 
 
 #ifdef _X86_
@@ -6943,9 +6967,11 @@ typedef struct _KTRAP_FRAME {
 //
 // GsBase (IDT vectoring) is only used if the previous mode was kernel.
 //
-// GsSwap (IDT vectoring) is only used if the previous mode was user.
+// GsSwap (IDT vectoring and FRED vectoring) is only used if the previous mode
+// was user.
 //
-// VectorMask (FRED vectoring) records 1 << Vector, 0 means syscall/sysenter
+// VectorMask (FRED vectoring when previous mode was kernel) records 1 << Vector
+// (for Vector < 64), 0 means syscall/sysenter or Vector >= 64.
 //
 
     union {
@@ -7075,10 +7101,10 @@ typedef struct _KTRAP_FRAME {
             // only.  Only for KFRED_TRAP_FRAMEs.
             //
 
-            ULONG64 FredCsRsvdZ1 : 45;              //
-            ULONG64 KernelModeWaitForEndbranch : 1; // Interrupted KM ENDBRANCH
-            ULONG64 InterruptedCsl : 2;             // Previous stack level
             ULONG64 FredSegCs : 16;                 // Legacy CS/RPL
+            ULONG64 InterruptedCsl : 2;             // Previous stack level
+            ULONG64 KernelModeWaitForEndbranch : 1; // Interrupted KM ENDBRANCH
+            ULONG64 FredCsRsvdZ1 : 45;              //
         };
     };
     ULONG EFlags;
@@ -7098,27 +7124,27 @@ typedef struct _KTRAP_FRAME {
             // only.  Only for KFRED_TRAP_FRAMEs.
             //
 
+            ULONG FredSegSs : 16;    // Legacy SS selector/RPL
+            ULONG StiBlocking : 1;   // 1 to enable STI-blocking if IF is 0
+            ULONG DbOnTf : 1;        // 1 to take a #DB if RFLAGS.TF is set
+            ULONG NmiUnblocking : 1; // 1 to unmask NMIs
+            ULONG SegSsRsvdZ1 : 13;  //
             union {
                 struct {
                     ULONG EventInformation;
                 };
                 struct {
-                    ULONG InstructionLength : 4;     // Exception inst length
-                    ULONG SegSsRsvdZ4 : 1;           //
-                    ULONG NestedException : 1;       // Vectoring fault?
-                    ULONG LongModeInterruption : 1;  // From long mode?
-                    ULONG EnclaveInterruption : 1;   // From enclave?
-                    ULONG SegSsRsvdZ3 : 4;           //
-                    ULONG FredEventType : 4;         // FRED event type
-                    ULONG SegSsRsvdZ2 : 8;           //
                     ULONG Vector : 8;                // Legacy vector number
+                    ULONG SegSsRsvdZ2 : 8;           //
+                    ULONG FredEventType : 4;         // FRED event type
+                    ULONG SegSsRsvdZ3 : 4;           //
+                    ULONG EnclaveInterruption : 1;   // From enclave?
+                    ULONG LongModeInterruption : 1;  // From long mode?
+                    ULONG NestedException : 1;       // Vectoring fault?
+                    ULONG SegSsRsvdZ4 : 1;           //
+                    ULONG InstructionLength : 4;     // Exception inst length
                 };
             };
-            ULONG SegSsRsvdZ1 : 13;  //
-            ULONG NmiUnblocking : 1; // 1 to unmask NMIs
-            ULONG DbOnTf : 1;        // 1 to take a #DB if RFLAGS.TF is set
-            ULONG StiBlocking : 1;   // 1 to enable STI-blocking if IF is 0
-            ULONG FredSegSs : 16;    // Legacy SS selector/RPL
         };
     };
 } KTRAP_FRAME, *PKTRAP_FRAME;
@@ -8685,6 +8711,7 @@ typedef struct _DRIVER_VERIFIER_THUNK_PAIRS {
 //
 // 17   TILE_CONFIG
 // 18   TILE_DATA                           XFD, Large
+// 19   APX_F
 //
 // 62   LWP                                 Persistent
 //
@@ -8706,6 +8733,7 @@ typedef struct _DRIVER_VERIFIER_THUNK_PAIRS {
 #define XSTATE_CET_S                        (12)
 #define XSTATE_AMX_TILE_CONFIG              (17)
 #define XSTATE_AMX_TILE_DATA                (18)
+#define XSTATE_APX_F                        (19)
 #define XSTATE_LWP                          (62)
 #define MAXIMUM_XSTATE_FEATURES             (64)
 
@@ -8731,6 +8759,7 @@ typedef struct _DRIVER_VERIFIER_THUNK_PAIRS {
 #define XSTATE_MASK_CET_S                   (1ui64 << (XSTATE_CET_S))
 #define XSTATE_MASK_AMX_TILE_CONFIG         (1ui64 << (XSTATE_AMX_TILE_CONFIG))
 #define XSTATE_MASK_AMX_TILE_DATA           (1ui64 << (XSTATE_AMX_TILE_DATA))
+#define XSTATE_MASK_APX_F                   (1ui64 << (XSTATE_APX_F))
 #define XSTATE_MASK_LWP                     (1ui64 << (XSTATE_LWP))
 
 //
@@ -8772,6 +8801,7 @@ typedef struct _DRIVER_VERIFIER_THUNK_PAIRS {
                                              XSTATE_MASK_CET_U | \
                                              XSTATE_MASK_AMX_TILE_CONFIG | \
                                              XSTATE_MASK_AMX_TILE_DATA | \
+                                             XSTATE_MASK_APX_F | \
                                              XSTATE_MASK_LWP)
 
 #define XSTATE_MASK_PERSISTENT              ((1ui64 << (XSTATE_MPX_BNDCSR)) | \

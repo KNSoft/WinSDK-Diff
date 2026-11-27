@@ -181,6 +181,8 @@ RtlInterlockedCompareExchange64ToUser (
     _In_ LONG64 Comperand
     );
 
+ATTRIBUTE_NODISCARD
+_Check_return_
 _Maybe_raises_SEH_exception_
 _IRQL_requires_max_(APC_LEVEL)
 LONG
@@ -189,6 +191,8 @@ RtlInterlockedOr32ToUser (
     _In_ LONG Value
     );
 
+ATTRIBUTE_NODISCARD
+_Check_return_
 _Maybe_raises_SEH_exception_
 _IRQL_requires_max_(APC_LEVEL)
 LONG64
@@ -197,6 +201,8 @@ RtlInterlockedOr64ToUser (
     _In_ LONG64 Value
     );
 
+ATTRIBUTE_NODISCARD
+_Check_return_
 _Maybe_raises_SEH_exception_
 _IRQL_requires_max_(APC_LEVEL)
 LONG
@@ -205,10 +211,44 @@ RtlInterlockedAnd32ToUser (
     _In_ LONG Value
     );
 
+ATTRIBUTE_NODISCARD
+_Check_return_
 _Maybe_raises_SEH_exception_
 _IRQL_requires_max_(APC_LEVEL)
 LONG64
 RtlInterlockedAnd64ToUser (
+    _Inout_ LONG64 volatile* Destination,
+    _In_ LONG64 Value
+    );
+
+_Maybe_raises_SEH_exception_
+_IRQL_requires_max_(APC_LEVEL)
+VOID
+RtlInterlockedOr32ToUserNoResult (
+    _Inout_ LONG volatile* Destination,
+    _In_ LONG Value
+    );
+
+_Maybe_raises_SEH_exception_
+_IRQL_requires_max_(APC_LEVEL)
+VOID
+RtlInterlockedOr64ToUserNoResult (
+    _Inout_ LONG64 volatile* Destination,
+    _In_ LONG64 Value
+    );
+
+_Maybe_raises_SEH_exception_
+_IRQL_requires_max_(APC_LEVEL)
+VOID
+RtlInterlockedAnd32ToUserNoResult (
+    _Inout_ LONG volatile* Destination,
+    _In_ LONG Value
+    );
+
+_Maybe_raises_SEH_exception_
+_IRQL_requires_max_(APC_LEVEL)
+VOID
+RtlInterlockedAnd64ToUserNoResult (
     _Inout_ LONG64 volatile* Destination,
     _In_ LONG64 Value
     );
@@ -3178,6 +3218,8 @@ InterlockedCompareExchange64ToMode (
     }
 }
 
+ATTRIBUTE_NODISCARD
+_Check_return_
 _Maybe_raises_SEH_exception_
 _IRQL_requires_max_(APC_LEVEL)
 FORCEINLINE
@@ -3190,6 +3232,8 @@ InterlockedOrToUser (
     return RtlInterlockedOr32ToUser(Destination, Value);
 }
 
+ATTRIBUTE_NODISCARD
+_Check_return_
 _Maybe_raises_SEH_exception_
 _IRQL_requires_max_(APC_LEVEL)
 FORCEINLINE
@@ -3208,6 +3252,8 @@ InterlockedOrToMode (
     }
 }
 
+ATTRIBUTE_NODISCARD
+_Check_return_
 _Maybe_raises_SEH_exception_
 _IRQL_requires_max_(APC_LEVEL)
 FORCEINLINE
@@ -3220,6 +3266,8 @@ InterlockedOr64ToUser (
     return RtlInterlockedOr64ToUser(Destination, Value);
 }
 
+ATTRIBUTE_NODISCARD
+_Check_return_
 _Maybe_raises_SEH_exception_
 _IRQL_requires_max_(APC_LEVEL)
 FORCEINLINE
@@ -3238,6 +3286,8 @@ InterlockedOr64ToMode (
     }
 }
 
+ATTRIBUTE_NODISCARD
+_Check_return_
 _Maybe_raises_SEH_exception_
 _IRQL_requires_max_(APC_LEVEL)
 FORCEINLINE
@@ -3250,6 +3300,8 @@ InterlockedAndToUser (
     return RtlInterlockedAnd32ToUser(Destination, Value);
 }
 
+ATTRIBUTE_NODISCARD
+_Check_return_
 _Maybe_raises_SEH_exception_
 _IRQL_requires_max_(APC_LEVEL)
 FORCEINLINE
@@ -3268,6 +3320,8 @@ InterlockedAndToMode (
     }
 }
 
+ATTRIBUTE_NODISCARD
+_Check_return_
 _Maybe_raises_SEH_exception_
 _IRQL_requires_max_(APC_LEVEL)
 FORCEINLINE
@@ -3280,6 +3334,8 @@ InterlockedAnd64ToUser (
     return RtlInterlockedAnd64ToUser(Destination, Value);
 }
 
+ATTRIBUTE_NODISCARD
+_Check_return_
 _Maybe_raises_SEH_exception_
 _IRQL_requires_max_(APC_LEVEL)
 FORCEINLINE
@@ -3295,6 +3351,126 @@ InterlockedAnd64ToMode (
     } else {
         RtlFastFailIfUserPointer((PVOID)Destination);
         return InterlockedAnd64(Destination, Value);
+    }
+}
+
+_Maybe_raises_SEH_exception_
+_IRQL_requires_max_(APC_LEVEL)
+FORCEINLINE
+VOID
+InterlockedOrToUserNoResult (
+    _Inout_ LONG volatile *Destination,
+    _In_ LONG Value
+    )
+{
+    RtlInterlockedOr32ToUserNoResult(Destination, Value);
+}
+
+_Maybe_raises_SEH_exception_
+_IRQL_requires_max_(APC_LEVEL)
+FORCEINLINE
+VOID
+InterlockedOrToModeNoResult (
+    _Inout_ LONG volatile *Destination,
+    _In_ LONG Value,
+    _In_ KPROCESSOR_MODE Mode
+    )
+{
+    if (Mode != KernelMode) {
+        RtlInterlockedOr32ToUserNoResult(Destination, Value);
+    } else {
+        RtlFastFailIfUserPointer((PVOID)Destination);
+        InterlockedOr(Destination, Value);
+    }
+}
+
+_Maybe_raises_SEH_exception_
+_IRQL_requires_max_(APC_LEVEL)
+FORCEINLINE
+VOID
+InterlockedOr64ToUserNoResult (
+    _Inout_ LONG64 volatile *Destination,
+    _In_ LONG64 Value
+    )
+{
+    RtlInterlockedOr64ToUserNoResult(Destination, Value);
+}
+
+_Maybe_raises_SEH_exception_
+_IRQL_requires_max_(APC_LEVEL)
+FORCEINLINE
+VOID
+InterlockedOr64ToModeNoResult (
+    _Inout_ LONG64 volatile *Destination,
+    _In_ LONG64 Value,
+    _In_ KPROCESSOR_MODE Mode
+    )
+{
+    if (Mode != KernelMode) {
+        RtlInterlockedOr64ToUserNoResult(Destination, Value);
+    } else {
+        RtlFastFailIfUserPointer((PVOID)Destination);
+        InterlockedOr64(Destination, Value);
+    }
+}
+
+_Maybe_raises_SEH_exception_
+_IRQL_requires_max_(APC_LEVEL)
+FORCEINLINE
+VOID
+InterlockedAndToUserNoResult (
+    _Inout_ LONG volatile *Destination,
+    _In_ LONG Value
+    )
+{
+    RtlInterlockedAnd32ToUserNoResult(Destination, Value);
+}
+
+_Maybe_raises_SEH_exception_
+_IRQL_requires_max_(APC_LEVEL)
+FORCEINLINE
+VOID
+InterlockedAndToModeNoResult (
+    _Inout_ LONG volatile *Destination,
+    _In_ LONG Value,
+    _In_ KPROCESSOR_MODE Mode
+    )
+{
+    if (Mode != KernelMode) {
+        RtlInterlockedAnd32ToUserNoResult(Destination, Value);
+    } else {
+        RtlFastFailIfUserPointer((PVOID)Destination);
+        InterlockedAnd(Destination, Value);
+    }
+}
+
+_Maybe_raises_SEH_exception_
+_IRQL_requires_max_(APC_LEVEL)
+FORCEINLINE
+VOID
+InterlockedAnd64ToUserNoResult (
+    _Inout_ LONG64 volatile *Destination,
+    _In_ LONG64 Value
+    )
+{
+    RtlInterlockedAnd64ToUserNoResult(Destination, Value);
+}
+
+_Maybe_raises_SEH_exception_
+_IRQL_requires_max_(APC_LEVEL)
+FORCEINLINE
+VOID
+InterlockedAnd64ToModeNoResult (
+    _Inout_ LONG64 volatile *Destination,
+    _In_ LONG64 Value,
+    _In_ KPROCESSOR_MODE Mode
+    )
+{
+    if (Mode != KernelMode) {
+        RtlInterlockedAnd64ToUserNoResult(Destination, Value);
+    } else {
+        RtlFastFailIfUserPointer((PVOID)Destination);
+        InterlockedAnd64(Destination, Value);
     }
 }
 

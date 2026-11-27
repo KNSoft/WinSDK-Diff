@@ -2066,7 +2066,7 @@ typedef struct _REFERENCE
 #define NDIS_STATUS_DOT11_WDI_RESERVED_12                               ((NDIS_STATUS)0x40030035L)
 #define NDIS_STATUS_DOT11_WDI_RESERVED_13                               ((NDIS_STATUS)0x40030036L)
 #define NDIS_STATUS_DOT11_WDI_RESERVED_14                               ((NDIS_STATUS)0x40030037L)
-
+// Update NDIS_STATUS_DOT11_WDI_RESERVED_LAST when new values of NDIS_STATUS_DOT11_WDI_RESERVED_* values are addded here
 //
 // Add WWAN specific status indication codes
 //

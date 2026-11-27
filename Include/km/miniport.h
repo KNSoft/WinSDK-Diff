@@ -4281,6 +4281,7 @@ BarrierAfterRead (
 #define ARM64_CNTVCT            ARM64_SYSREG(3,3,14, 0,2)  // Generic Timer counter register
 #define ARM64_CNTVCT_EL0        ARM64_SYSREG(3,3,14, 0,2)  // Generic Timer counter register
 #define ARM64_CNTFRQ_EL0        ARM64_SYSREG(3,3,14, 0,0)  // Counter-timer Frequency register
+#define ARM64_CNTVCTSS_EL0      ARM64_SYSREG(3,3,14, 0,6)  // Counter-timer Self-Synchronized Virtual Count Register
 #define ARM64_PMCCNTR_EL0       ARM64_SYSREG(3,3, 9,13,0)  // Cycle Count Register [CP15_PMCCNTR]
 #define ARM64_PMSELR_EL0        ARM64_SYSREG(3,3, 9,12,5)  // Event Counter Selection Register [CP15_PMSELR]
 #define ARM64_PMXEVCNTR_EL0     ARM64_SYSREG(3,3, 9,13,2)  // Event Count Register [CP15_PMXEVCNTR]
@@ -7145,7 +7146,9 @@ typedef struct _SYSTEM_LOGICAL_PROCESSOR_INFORMATION {
 typedef struct _PROCESSOR_RELATIONSHIP {
     UCHAR Flags;
     UCHAR EfficiencyClass;
-    UCHAR Reserved[20];
+    USHORT RelativePerformance;
+    USHORT RelativeEfficiency;
+    UCHAR Reserved[16];
     USHORT GroupCount;
     _Field_size_(GroupCount) GROUP_AFFINITY GroupMask[ANYSIZE_ARRAY];
 } PROCESSOR_RELATIONSHIP, *PPROCESSOR_RELATIONSHIP;

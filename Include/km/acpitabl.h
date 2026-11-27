@@ -2485,7 +2485,12 @@ typedef union _DMAR_GSTS_REG {
 //
 // AMD IOMMU related ACPI data structures.
 //
+// Reference: AMD IOMMU Specification (48882-PUB-Rev 3.10-Feb 2025)
+//  Table 85: IVRS Revision Field
+//
 #define IVRS_SIGNATURE          0x53525649      // "IVRS"
+#define IVRS_TABLE_REVISION_V1  1               // Preassigned DeviceIDs, Type 10h and 11h IVHD blocks, and all IVMD block types
+#define IVRS_TABLE_REVISION_V2  2               // Preassigned DeviceIDs and ACPI HID device naming, all IVHD and IVMD block types
 
 typedef union _IVRS_IVINFO {
 
@@ -2635,7 +2640,7 @@ typedef struct _IVHD_DEVICE_ENTRY {
             UINT8 INITPass:1;       // Device can assert INIT interrupt
             UINT8 ExtIntPass:1;     // Device can assert ExtInt
             UINT8 NMIPass:1;        // Device can assert NMI
-            UINT8 ReservedZ0:1;
+            UINT8 AtcPermit:1;      // Device can be trusted for ATS (ATC)
             UINT8 SysMgt:2;         // Device can assert SMI
             UINT8 LINT0Pass:1;      // Device can assert LINT0 interrupts
             UINT8 LINT1Pass:1;      // Device can assert LINT1 interrupts
@@ -2675,7 +2680,7 @@ typedef struct _IVHD_ACPI_DEVICE_ENTRY {
             UINT8 INITPass:1;       // Device can assert INIT interrupt
             UINT8 ExtIntPass:1;     // Device can assert ExtInt
             UINT8 NMIPass:1;        // Device can assert NMI
-            UINT8 ReservedZ0:1;
+            UINT8 AtcPermit:1;      // Device can be trusted for ATS (ATC)
             UINT8 SysMgt:2;         // Device can assert SMI
             UINT8 LINT0Pass:1;      // Device can assert LINT0 interrupts
             UINT8 LINT1Pass:1;      // Device can assert LINT1 interrupts

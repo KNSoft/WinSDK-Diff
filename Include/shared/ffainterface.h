@@ -13,6 +13,7 @@ Abstract:
 Author:
 
     Yinghan Yang (yinghany) 18-Sep-2024
+    Andrea Allievi (andreaa) 19-Mar-2026
 
 Environment:
 
@@ -62,6 +63,7 @@ typedef struct _FFA_SEND_DIRECT_REQ2_BUFFER {
 
 #define FFA_SEND_DIRECT_REQ2_BUFFER_SIZE sizeof(FFA_SEND_DIRECT_REQ2_BUFFER)
 
+typedef ULONG64 FFA_HANDLE, *PFFA_HANDLE;
 typedef struct _FFA_PARAMETERS FFA_PARAMETERS, *PFFA_PARAMETERS;
 
 typedef struct _FFA_DIRECT_REQ2_PARAMETER_FLAGS {
@@ -119,7 +121,7 @@ typedef struct _FFA_MSG_SEND_DIRECT_REQ2_PARAMETERS {
 } FFA_MSG_SEND_DIRECT_REQ2_PARAMETERS, *PFFA_MSG_SEND_DIRECT_REQ2_PARAMETERS;
 
 typedef
-NTSTATUS 
+NTSTATUS
 (*PFFA_NOTIFY_CALLBACK) (
     _In_ PVOID Context,
     _In_ LPGUID ServiceGuid,
@@ -148,7 +150,7 @@ typedef FFA_REGISTER_NOTIFICATION *PFFA_REGISTER_NOTIFICATION;
 
 typedef
 _IRQL_requires_max_(PASSIVE_LEVEL)
-NTSTATUS 
+NTSTATUS
 FFA_UNREGISTER_NOTIFICATION (
     _In_ FFA_NOTIFICATION_REGISTRATION_TOKEN Token
     );
@@ -174,16 +176,73 @@ FFA_RUN_TARGET (
 
 typedef FFA_RUN_TARGET *PFFA_RUN_TARGET;
 
+typedef
+_Function_class_(FFA_MEM_SHARE)
+NTSTATUS
+FFA_MEM_SHARE (
+    _In_reads_(NumberOfEndpoints) ULONG *TargetEndpointIds,
+    _In_ ULONG NumberOfEndpoints,
+    _In_ ULONG PageCount,
+    _In_ ULONG TargetPermissions,
+    _Out_ FFA_HANDLE *Handle,
+    _Out_opt_ PVOID *SharedMemoryBuffer
+    );
+
+typedef FFA_MEM_SHARE *PFFA_MEM_SHARE;
+
+typedef
+_Function_class_(FFA_MEM_LEND)
+NTSTATUS
+FFA_MEM_LEND (
+    _In_reads_(NumberOfEndpoints) ULONG *TargetEndpointIds,
+    _In_ ULONG NumberOfEndpoints,
+    _In_ ULONG PageCount,
+    _In_ ULONG TargetPermissions,
+    _In_reads_bytes_opt_(InitBufferSize) PVOID InitBuffer,
+    _In_ SIZE_T InitBufferSize,
+    _Out_ FFA_HANDLE *Handle
+    );
+
+typedef FFA_MEM_LEND *PFFA_MEM_LEND;
+
+typedef
+_Function_class_(FFA_MEM_RECLAIM)
+NTSTATUS
+FFA_MEM_RECLAIM (
+    _In_ FFA_HANDLE Handle,
+    _In_reads_bytes_opt_(MemoryBufferSize) PVOID MemoryBuffer,
+    _In_ SIZE_T MemoryBufferSize
+    );
+
+typedef FFA_MEM_RECLAIM *PFFA_MEM_RECLAIM;
+
+typedef
+_Function_class_(FFA_MEM_GET_PAGE_LIST)
+NTSTATUS
+FFA_MEM_GET_PAGE_LIST (
+    _In_ FFA_HANDLE Handle,
+    _Out_writes_bytes_opt_(*BufferLength) PULONG_PTR PageListBuffer,
+    _Inout_ SIZE_T* BufferLength
+    );
+
+typedef FFA_MEM_GET_PAGE_LIST *PFFA_MEM_GET_PAGE_LIST;
+
 typedef struct _FFA_INTERFACE_V1 {
     PFFA_MSG_SEND_DIRECT_REQ2 SendDirectReq2;
     PFFA_RUN_TARGET RunTarget;
     PFFA_REGISTER_NOTIFICATION RegisterNotification;
     PFFA_UNREGISTER_NOTIFICATION UnregisterNotification;
+    PFFA_MEM_SHARE MemShare;
+    PFFA_MEM_LEND MemLend;
+    PFFA_MEM_RECLAIM MemReclaim;
+    PFFA_MEM_GET_PAGE_LIST MemGetPageList;
 } FFA_INTERFACE_V1, *PFFA_INTERFACE_V1;
 
 typedef struct _FFA_INTERFACE_V1 FFA_INTERFACE, *PFFA_INTERFACE;
 
 #define FFA_INTERFACE_VERSION_1 0x1
+
+#if !defined(_BOOT_ENVIRONMENT)
 
 _IRQL_requires_max_(PASSIVE_LEVEL)
 _IRQL_requires_same_
@@ -200,6 +259,8 @@ VOID
 ExFreeFfaInterface (
     _In_ PFFA_INTERFACE Interface
     );
+
+#endif
 
 typedef
 _IRQL_requires_max_(PASSIVE_LEVEL)

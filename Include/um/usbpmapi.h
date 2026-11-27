@@ -28,7 +28,7 @@ EXTERN_C_START
 
 #include "UsbCTypes.h"
 
-#define  USBPMAPI_VERSION_1     1
+#define  USBPMAPI_VERSION_2     2
 
 DECLARE_HANDLE(USBPM_CLIENT);
 DECLARE_HANDLE(USBPM_HUB);
@@ -154,7 +154,9 @@ typedef struct _USBPM_CONNECTOR_STATE
     UINT8 PartnerSourceCapsCount;
     USBC_PD_POWER_DATA_OBJECT PartnerSourceCaps[USBPM_MAX_CAPS_COUNT];
     ULONG PdAlternateModesEnteredCount;
-} USBPM_CONNECTOR_STATE, *PUSBPM_CONNECTOR_STATE;
+    ULONG OperatingModes; // Bitwise-OR of USBC_OPERATING_MODE
+} USBPM_CONNECTOR_STATE, * PUSBPM_CONNECTOR_STATE;
+
 
 VOID
 FORCEINLINE
@@ -219,7 +221,7 @@ USBPM_CLIENT_CONFIG_INIT(
 {
     RtlZeroMemory(ClientConfig, sizeof(*ClientConfig));
 
-    ClientConfig->Version = USBPMAPI_VERSION_1;
+    ClientConfig->Version = USBPMAPI_VERSION_2;
     ClientConfig->AccessDesired = AccessDesired;
     ClientConfig->EventCallback = EventCallback;
     ClientConfig->Context = NULL;

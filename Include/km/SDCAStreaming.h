@@ -41,6 +41,7 @@ typedef enum _SDCA_PATH {
     SdcaPathReferenceStream                 = 0x4,
     SdcaPathIvSense                         = 0x8,
     SdcaPathDefault                         = 0x10,
+    SdcaPathExternalReferenceInputStream    = 0x20,
 } SDCA_PATH, *PSDCA_PATH;
 
 typedef enum _SDCA_STREAMING_FUNCTION_INFORMATION_FLAGS

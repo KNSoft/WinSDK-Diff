@@ -2129,13 +2129,13 @@ typedef UINT DXGK_PAGING_TYPE;
 
 typedef struct _DXGK_UPDATEPAGETABLEFLAGS
 {
-   UINT    Repeat          : 1;
-   UINT    InitialUpdate   : 1;
-   UINT    NotifyEviction  : 1;
-   UINT    Use64KBPages    : 1;
+   UINT Repeat                 : 1;
+   UINT InitialUpdate          : 1;
+   UINT NotifyEviction         : 1;
+   UINT Use64KBPages           : 1;
 
 #if (DXGKDDI_INTERFACE_VERSION >= DXGKDDI_INTERFACE_VERSION_WDDM3_1)
-   UINT    NativeFence     : 1;     // When set, specifies that DXGK_BUILDPAGINGBUFFER_UPDATEPAGETABLE::hAllocation is a native GPU fence handle.
+   UINT NativeFence            : 1;     // When set, specifies that DXGK_BUILDPAGINGBUFFER_UPDATEPAGETABLE::hAllocation is a native GPU fence handle.
 #if DXGK_FEATURE_PAGING_INTENT_VERSION >= DXGK_FEATURE_PAGING_INTENT_VERSION_INITIAL
    UINT PagingSource           : 1;
    UINT PagingDestination      : 1;
@@ -2143,11 +2143,10 @@ typedef struct _DXGK_UPDATEPAGETABLEFLAGS
 #else
    UINT Reserved_PagingIntent  : 5;
 #endif
-   UINT    Reserved        : 22;
+   UINT Reserved               : 22;
 #else
-   UINT    Reserved        : 28;
+   UINT Reserved               : 28;
 #endif // (DXGKDDI_INTERFACE_VERSION >= DXGKDDI_INTERFACE_VERSION_WDDM3_1)
-
 } DXGK_UPDATEPAGETABLEFLAGS;
 
 typedef struct _DXGK_QUERYGPUMMUCAPSIN
@@ -3148,9 +3147,10 @@ typedef struct _DXGK_IOMMU_CAPS
             UINT32 IommuIsolationSupported  :  1;
             UINT32 IommuIsolationRequired   :  1;
             UINT32 DmaRemappingSupported    :  1;
-            UINT32 GpuVaIommuRequired      :  1;
+            UINT32 GpuVaIommuRequired       :  1;
             UINT32 GpuVaIommuGlobalRequired :  1;       // No PASID support. Untagged traffic is used for all processes.
-            UINT32 Reserved                 : 27;
+            UINT32 AtsRequired              :  1;       // ATS must be enabled for the IOMMU device.
+            UINT32 Reserved                 : 26;
         };
         UINT32 Value;
     };
@@ -11412,46 +11412,6 @@ typedef struct _DXGKDDIINT_SYSMEM_PAGING_1
 
 #endif // DXGK_FEATURE_SYSMEM_PAGING_VERSION_INITIAL
 
-#if (DXGK_FEATURE_INTELLIGENT_CARVEOUT_VERSION >= DXGK_FEATURE_INTELLIGENT_CARVEOUT_VERSION_INITIAL)
-
-typedef struct _DXGK_INTELLIGENT_CARVEOUT_PREFERENCES_FLAGS
-{
-    union
-    {
-        struct
-        {
-            UINT UseHardwareTransfer :  1;
-            UINT Reserved            : 31;
-        };
-        UINT Value;
-    };
-} DXGK_INTELLIGENT_CARVEOUT_PREFERENCES_FLAGS;
-
-typedef struct _DXGKARG_FEATURE_INTELLIGENT_CARVEOUT_QUERY_PREFERENCES
-{
-    SIZE_T RecommendedSize;
-    DXGK_INTELLIGENT_CARVEOUT_PREFERENCES_FLAGS Flags;
-} DXGKARG_FEATURE_INTELLIGENT_CARVEOUT_QUERY_PREFERENCES;
-
-typedef _Inout_ DXGKARG_FEATURE_INTELLIGENT_CARVEOUT_QUERY_PREFERENCES* INOUT_PDXGKARG_FEATURE_INTELLIGENT_CARVEOUT_QUERY_PREFERENCES;
-
-typedef
-_Check_return_
-_Function_class_DXGK_(DXGKDDI_FEATURE_INTELLIGENT_CARVEOUT_QUERY_PREFERENCES)
-_IRQL_requires_(PASSIVE_LEVEL)
-NTSTATUS
-(APIENTRY* DXGKDDI_FEATURE_INTELLIGENT_CARVEOUT_QUERY_PREFERENCES)(
-    IN_CONST_HANDLE                                               hAdapter,
-    INOUT_PDXGKARG_FEATURE_INTELLIGENT_CARVEOUT_QUERY_PREFERENCES pArgs
-    );
-
-typedef struct _DXGKDDIINT_INTELLIGENT_CARVEOUT_1
-{
-    DXGKDDI_FEATURE_INTELLIGENT_CARVEOUT_QUERY_PREFERENCES pfnQueryPreferences;
-} DXGKDDIINT_FEATURE_INTELLIGENT_CARVEOUT_1;
-
-#endif // DXGK_FEATURE_INTELLIGENT_CARVEOUT_VERSION_INITIAL
-
 #if (DXGK_FEATURE_INTELLIGENT_CARVEOUT_VERSION >= DXGK_FEATURE_INTELLIGENT_CARVEOUT_VERSION_2)
 
 typedef struct _DXGK_INTELLIGENT_CARVEOUT_PREFERENCES_FLAGS_2
@@ -11490,6 +11450,78 @@ typedef struct _DXGKDDIINT_INTELLIGENT_CARVEOUT_2
 } DXGKDDIINT_FEATURE_INTELLIGENT_CARVEOUT_2;
 
 #endif // DXGK_FEATURE_INTELLIGENT_CARVEOUT_VERSION_VERSION_2
+typedef enum _DXGK_POWER_MODE
+{
+    DXGK_POWER_MODE_ENERGY_SAVER = 0,
+    DXGK_POWER_MODE_BETTER_BATTERY = 1,
+    DXGK_POWER_MODE_BALANCED = 2,
+    DXGK_POWER_MODE_BEST_PERFORMANCE = 3,
+    DXGK_POWER_MODE_GAME_MODE = 4,
+} DXGK_POWER_MODE;
+
+typedef struct _DXGKARG_NOTIFY_CONTEXT_QOS_CHANGE
+{
+    HANDLE      hContext;   // KMD handle of a context that just had its QOS changed.
+                            // The context may or may not be running on the GPU.
+    D3DDDI_QOS  Qos;        // New QOS for the context.
+} DXGKARG_NOTIFY_CONTEXT_QOS_CHANGE;
+
+typedef _In_ CONST DXGKARG_NOTIFY_CONTEXT_QOS_CHANGE*   IN_CONST_PDXGKARG_NOTIFY_CONTEXT_QOS_CHANGE;
+
+typedef
+    _Check_return_
+    _Function_class_DXGK_(DXGKDDI_NOTIFY_CONTEXT_QOS_CHANGE)
+    _IRQL_requires_(PASSIVE_LEVEL)
+NTSTATUS
+APIENTRY
+DXGKDDI_NOTIFY_CONTEXT_QOS_CHANGE(
+    IN_CONST_HANDLE                             hAdapter,
+    IN_CONST_PDXGKARG_NOTIFY_CONTEXT_QOS_CHANGE pNotifyContextQosChange
+    );
+
+typedef struct _DXGKARG_NOTIFY_POWER_MODE_CHANGE
+{
+    DXGK_POWER_MODE PowerMode;    // New power mode that the system just entered.
+} DXGKARG_NOTIFY_POWER_MODE_CHANGE;
+
+typedef _In_ CONST DXGKARG_NOTIFY_POWER_MODE_CHANGE*   IN_CONST_PDXGKARG_NOTIFY_POWER_MODE_CHANGE;
+
+typedef
+    _Check_return_
+    _Function_class_DXGK_(DXGKDDI_NOTIFY_POWER_MODE_CHANGE)
+    _IRQL_requires_(PASSIVE_LEVEL)
+NTSTATUS
+APIENTRY
+DXGKDDI_NOTIFY_POWER_MODE_CHANGE(
+    IN_CONST_HANDLE                             hAdapter,
+    IN_CONST_PDXGKARG_NOTIFY_POWER_MODE_CHANGE  pNotifyPowerModeChange
+    );
+
+typedef struct _DXGKARG_NOTIFY_ACDC_POWER_SOURCE_CHANGE
+{
+    SYSTEM_POWER_CONDITION  PowerCondition; // New AC/DC power condition the system just entered.
+} DXGKARG_NOTIFY_ACDC_POWER_SOURCE_CHANGE;
+
+typedef _In_ CONST DXGKARG_NOTIFY_ACDC_POWER_SOURCE_CHANGE*   IN_CONST_PDXGKARG_NOTIFY_ACDC_POWER_SOURCE_CHANGE;
+
+typedef
+    _Check_return_
+    _Function_class_DXGK_(DXGKDDI_NOTIFY_ACDC_POWER_SOURCE_CHANGE)
+    _IRQL_requires_(PASSIVE_LEVEL)
+NTSTATUS
+APIENTRY
+DXGKDDI_NOTIFY_ACDC_POWER_SOURCE_CHANGE(
+    IN_CONST_HANDLE                                     hAdapter,
+    IN_CONST_PDXGKARG_NOTIFY_ACDC_POWER_SOURCE_CHANGE   pNotifyAcDcPowerSourceChange
+    );
+
+
+typedef struct _DXGKDDIINT_FEATURE_ENGINE_PPM_SETTINGS_1
+{
+    DXGKDDI_NOTIFY_CONTEXT_QOS_CHANGE*          pfnNotifyContextQosChange;
+    DXGKDDI_NOTIFY_POWER_MODE_CHANGE*           pfnNotifyPowerModeChange;
+    DXGKDDI_NOTIFY_ACDC_POWER_SOURCE_CHANGE*    pfnNotifyAcDcPowerSourceChange;
+} DXGKDDIINT_FEATURE_ENGINE_PPM_SETTINGS_1;
 
 typedef void* DXGK_PROPERTYMAP_HANDLE;
 typedef _In_ CONST DXGK_PROPERTYMAP_HANDLE IN_CONST_DXGK_PROPERTYMAP_HANDLE;
@@ -12347,6 +12379,5 @@ typedef DXGKDDI_RESETDISPLAYENGINE    *PDXGKDDI_RESETDISPLAYENGINE;
 #pragma warning(pop)
 
 #endif /* _D3DKMDDI_H_ */
-
 
 

@@ -612,6 +612,20 @@ typedef struct _ATTRIBUTES_AND_SID {
 #define SECURITY_PROCESS_PROTECTION_LEVEL_NONE_RID          (0x00000000L)
 
 //
+// Anti-Tamper Authority
+//
+
+#define SECURITY_ANTI_TAMPER_AUTHORITY                      {0,0,0,0,0,20}
+#define SECURITY_ANTI_TAMPER_AUTHORITY_RID_COUNT            (8L)
+#define SECURITY_ANTI_TAMPER_AUTHORITY_INSTANCE_RID_COUNT   (3L)
+
+#define SECURITY_ANTI_TAMPER_APP_ID_BASE_RID                (0x00000001L)
+#define SECURITY_ANTI_TAMPER_MUTABLE_APP_ID_BASE_RID        (0x00000002L)
+#define SECURITY_ANTI_TAMPER_APP_INSTANCE_BASE_RID          (0x00000003L)
+#define SECURITY_ANTI_TAMPER_ENTITLEMENT_BASE_RID           (0x00000004L)
+#define SECURITY_ANTI_TAMPER_APP_SUITE_BASE_RID             (0x00000005L)
+
+//
 // Trusted Installer RIDs
 //
 
@@ -695,12 +709,14 @@ typedef ACE_HEADER *PACE_HEADER;
 #define SYSTEM_AUDIT_CALLBACK_OBJECT_ACE_TYPE   (0xF)
 #define SYSTEM_ALARM_CALLBACK_OBJECT_ACE_TYPE   (0x10)
 
-#define SYSTEM_MANDATORY_LABEL_ACE_TYPE         (0x11)
-#define SYSTEM_RESOURCE_ATTRIBUTE_ACE_TYPE      (0x12)
-#define SYSTEM_SCOPED_POLICY_ID_ACE_TYPE        (0x13)
-#define SYSTEM_PROCESS_TRUST_LABEL_ACE_TYPE     (0x14)
-#define SYSTEM_ACCESS_FILTER_ACE_TYPE           (0x15)
-#define ACCESS_MAX_MS_V5_ACE_TYPE               (0x15)
+#define SYSTEM_MANDATORY_LABEL_ACE_TYPE                 (0x11)
+#define SYSTEM_RESOURCE_ATTRIBUTE_ACE_TYPE              (0x12)
+#define SYSTEM_SCOPED_POLICY_ID_ACE_TYPE                (0x13)
+#define SYSTEM_PROCESS_TRUST_LABEL_ACE_TYPE             (0x14)
+#define SYSTEM_ACCESS_FILTER_ACE_TYPE                   (0x15)
+#define SYSTEM_MANDATORY_APP_ACCESS_ALLOWED_ACE_TYPE    (0x16)
+#define SYSTEM_MANDATORY_ACCESS_ALLOWED_ACE_TYPE        (0x17)
+#define ACCESS_MAX_MS_V5_ACE_TYPE                       (0x17)
 
 // end_winnt
 
@@ -1382,6 +1398,12 @@ typedef enum _TOKEN_INFORMATION_CLASS {
     TokenLearningMode,
     TokenIsSystemManagedAdmin,
     TokenIsInstaller,
+    TokenHasTamperProtection,
+    TokenAppIdentitySid,
+    TokenAppInstanceSid,
+    TokenAppSuiteSid,
+    TokenEntitlements,
+    TokenAgentId,
     MaxTokenInfoClass  // MaxTokenInfoClass should always be the last enum
 } TOKEN_INFORMATION_CLASS, *PTOKEN_INFORMATION_CLASS;
 
@@ -17085,7 +17107,7 @@ typedef enum _REFS_SET_VOLUME_COMPRESSION_INFO_FLAGS {
     REFS_SET_VOLUME_COMPRESSION_INFO_FLAG_START_COMPRESSION   = 0x00000001,
     REFS_SET_VOLUME_COMPRESSION_INFO_FLAG_STOP_COMPRESSION    = 0x00000002,
     REFS_SET_VOLUME_COMPRESSION_INFO_FLAG_GC_ONLY             = 0x00000004,
-#if (NTDDI_VERSION >= NTDDI_WIN10_GE)
+#if (NTDDI_VERSION >= NTDDI_WIN11_GE)
     REFS_SET_VOLUME_COMPRESSION_INFO_FLAG_ENABLE_COMPRESSION  = 0x00000008,
     REFS_SET_VOLUME_COMPRESSION_INFO_FLAG_DISABLE_COMPRESSION = 0x00000010,
 #endif
@@ -20053,9 +20075,16 @@ typedef enum _FS_FILTER_SECTION_SYNC_TYPE {
 //  last write time for modifications to the file through the section that's being
 //  created.
 //
+//  IMAGE_NO_EXECUTE - Indicates that the image section is not mapped for execute.
+//  This flag may appear only if SEC_IMAGE is set in
+//  FS_FILTER_PARAMETERS.AcquireForSectionSynchronization.AllocationAttributes
+//
 
 #define FS_FILTER_SECTION_SYNC_IN_FLAG_DONT_UPDATE_LAST_ACCESS    (0x00000001)
 #define FS_FILTER_SECTION_SYNC_IN_FLAG_DONT_UPDATE_LAST_WRITE     (0x00000002)
+#if (NTDDI_VERSION >= NTDDI_WIN11_GE)
+#define FS_FILTER_SECTION_SYNC_IN_FLAG_IMAGE_NO_EXECUTE           (0x00000004)
+#endif
 
 //
 //  FS_FILTER_SECTION_SYNC_OUTPUT Flags

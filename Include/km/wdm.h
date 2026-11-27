@@ -4311,6 +4311,7 @@ BarrierAfterRead (
 #define ARM64_CNTVCT            ARM64_SYSREG(3,3,14, 0,2)  // Generic Timer counter register
 #define ARM64_CNTVCT_EL0        ARM64_SYSREG(3,3,14, 0,2)  // Generic Timer counter register
 #define ARM64_CNTFRQ_EL0        ARM64_SYSREG(3,3,14, 0,0)  // Counter-timer Frequency register
+#define ARM64_CNTVCTSS_EL0      ARM64_SYSREG(3,3,14, 0,6)  // Counter-timer Self-Synchronized Virtual Count Register
 #define ARM64_PMCCNTR_EL0       ARM64_SYSREG(3,3, 9,13,0)  // Cycle Count Register [CP15_PMCCNTR]
 #define ARM64_PMSELR_EL0        ARM64_SYSREG(3,3, 9,12,5)  // Event Counter Selection Register [CP15_PMSELR]
 #define ARM64_PMXEVCNTR_EL0     ARM64_SYSREG(3,3, 9,13,2)  // Event Count Register [CP15_PMXEVCNTR]
@@ -6790,6 +6791,7 @@ typedef ULONG SECURITY_INFORMATION, *PSECURITY_INFORMATION;
 #define SCOPE_SECURITY_INFORMATION                  (0x00000040L)
 #define PROCESS_TRUST_LABEL_SECURITY_INFORMATION    (0x00000080L)
 #define ACCESS_FILTER_SECURITY_INFORMATION          (0x00000100L)
+#define MANDATORY_ACCESS_SECURITY_INFORMATION       (0x00000200L)
 #define BACKUP_SECURITY_INFORMATION                 (0x00010000L)
 
 #define PROTECTED_DACL_SECURITY_INFORMATION         (0x80000000L)
@@ -7863,7 +7865,7 @@ typedef struct _SE_ADT_PARAMETER_ARRAY_EX {
 //================= Extended Create Information ====================
 //
 
-#if (NTDDI_VERSION >= NTDDI_WIN10_GE)
+#if (NTDDI_VERSION >= NTDDI_WIN11_GE)
 
 typedef struct _EXTENDED_CREATE_DUAL_OPLOCK_KEYS {
 
@@ -7883,7 +7885,7 @@ typedef struct _EXTENDED_CREATE_DUAL_OPLOCK_KEYS {
 
 } EXTENDED_CREATE_DUAL_OPLOCK_KEYS, *PEXTENDED_CREATE_DUAL_OPLOCK_KEYS;
 
-#endif // (NTDDI_VERSION >= NTDDI_WIN10_GE)
+#endif // (NTDDI_VERSION >= NTDDI_WIN11_GE)
 
 //
 // This struct can be extended and new fields may be added to the end
@@ -7893,7 +7895,7 @@ typedef struct _EXTENDED_CREATE_INFORMATION {
     LONGLONG ExtendedCreateFlags;   // extended create flags
     PVOID EaBuffer;                 // EA buffer
     ULONG EaLength;                 // EA buffer length
-#if (NTDDI_VERSION >= NTDDI_WIN10_GE)
+#if (NTDDI_VERSION >= NTDDI_WIN11_GE)
     PEXTENDED_CREATE_DUAL_OPLOCK_KEYS DualOplockKeys;       // if not NULL, dual oplock keys
 #endif
 } EXTENDED_CREATE_INFORMATION, *PEXTENDED_CREATE_INFORMATION;
@@ -7905,7 +7907,7 @@ typedef struct _EXTENDED_CREATE_INFORMATION_32 {
     LONGLONG ExtendedCreateFlags;   // extended create flags
     void* POINTER_32 EaBuffer;      // EA buffer
     ULONG EaLength;                 // EA buffer length
-#if (NTDDI_VERSION >= NTDDI_WIN10_GE)
+#if (NTDDI_VERSION >= NTDDI_WIN11_GE)
     PEXTENDED_CREATE_DUAL_OPLOCK_KEYS POINTER_32 DualOplockKeys;       // if not NULL, dual oplock keys
 #endif
 } EXTENDED_CREATE_INFORMATION_32, *PEXTENDED_CREATE_INFORMATION_32;
@@ -7993,6 +7995,7 @@ typedef struct _EXTENDED_CREATE_INFORMATION_32 {
 #define FILE_PORTABLE_DEVICE                        0x00040000
 #define FILE_REMOTE_DEVICE_VSMB                     0x00080000
 #define FILE_DEVICE_REQUIRE_SECURITY_CHECK          0x00100000
+#define FILE_DEVICE_APPCONTAINER_EXECUTE_ACCESS     0x00200000
 
 //
 // Define the base asynchronous I/O argument types
@@ -23022,7 +23025,9 @@ typedef struct _SYSTEM_LOGICAL_PROCESSOR_INFORMATION {
 typedef struct _PROCESSOR_RELATIONSHIP {
     UCHAR Flags;
     UCHAR EfficiencyClass;
-    UCHAR Reserved[20];
+    USHORT RelativePerformance;
+    USHORT RelativeEfficiency;
+    UCHAR Reserved[16];
     USHORT GroupCount;
     _Field_size_(GroupCount) GROUP_AFFINITY GroupMask[ANYSIZE_ARRAY];
 } PROCESSOR_RELATIONSHIP, *PPROCESSOR_RELATIONSHIP;
@@ -23246,6 +23251,9 @@ typedef struct _SYSTEM_POOL_ZEROING_INFORMATION {
 #define PF_ARM_SME_LUTv2_INSTRUCTIONS_AVAILABLE     87   
 #define PF_ARM_SME_FA64_INSTRUCTIONS_AVAILABLE      88   
 #define PF_UMONITOR_INSTRUCTION_AVAILABLE           89   
+#define PF_APX_F_INSTRUCTIONS_AVAILABLE             90   
+#define PF_ARM_FEAT_ECV_INSTRUCTIONS_AVAILABLE      91   
+#define PF_ARM_FEAT_ECV_POFF_INSTRUCTIONS_AVAILABLE 92   
 
 typedef enum _ALTERNATIVE_ARCHITECTURE_TYPE {
     StandardDesign,                 // None == 0 == standard design
@@ -40363,6 +40371,7 @@ typedef struct _CRASHDUMP_FUNCTIONS_INTERFACE {
 } CRASHDUMP_FUNCTIONS_INTERFACE, *PCRASHDUMP_FUNCTIONS_INTERFACE;
 #endif
 
+
 #if (NTDDI_VERSION >= NTDDI_WINTHRESHOLD)
 
 #define DEVICE_RESET_INTERFACE_VERSION_1 1
@@ -40557,6 +40566,8 @@ typedef struct _DEVICE_RESET_INTERFACE_STANDARD {
 } DEVICE_RESET_INTERFACE_STANDARD, *PDEVICE_RESET_INTERFACE_STANDARD;
 
 #endif
+
+
 
 #if (NTDDI_VERSION >= NTDDI_WIN10_RS2)
 

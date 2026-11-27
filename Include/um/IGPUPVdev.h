@@ -82,6 +82,13 @@ typedef interface IGPUPMigration IGPUPMigration;
 #endif 	/* __IGPUPMigration_FWD_DEFINED__ */
 
 
+#ifndef __IGPUPHardReset_FWD_DEFINED__
+#define __IGPUPHardReset_FWD_DEFINED__
+typedef interface IGPUPHardReset IGPUPHardReset;
+
+#endif 	/* __IGPUPHardReset_FWD_DEFINED__ */
+
+
 /* header files for imported files */
 #include "oaidl.h"
 #include "ocidl.h"
@@ -765,6 +772,112 @@ EXTERN_C const IID IID_IGPUPMigration;
 
 
 #endif 	/* __IGPUPMigration_INTERFACE_DEFINED__ */
+
+
+#ifndef __IGPUPHardReset_INTERFACE_DEFINED__
+#define __IGPUPHardReset_INTERFACE_DEFINED__
+
+/* interface IGPUPHardReset */
+/* [local][unique][uuid][object] */ 
+
+typedef /* [public][public][public][v1_enum] */ 
+enum __MIDL_IGPUPHardReset_0001
+    {
+        GpupHardResetNone	= 0,
+        GpupHardResetFailed	= 1
+    } 	GPUP_HARD_RESET_FLAGS;
+
+
+EXTERN_C const IID IID_IGPUPHardReset;
+
+#if defined(__cplusplus) && !defined(CINTERFACE)
+    
+    MIDL_INTERFACE("cf51d252-e734-4eaa-86df-31937e03659d")
+    IGPUPHardReset : public IUnknown
+    {
+    public:
+        virtual HRESULT STDMETHODCALLTYPE ResetGpupBegin( 
+            /* [in] */ PLUID DeviceLuid,
+            /* [in] */ GPUP_HARD_RESET_FLAGS Flags) = 0;
+        
+        virtual HRESULT STDMETHODCALLTYPE ResetGpupEnd( 
+            /* [in] */ PLUID DeviceLuid,
+            /* [in] */ GPUP_HARD_RESET_FLAGS Flags) = 0;
+        
+    };
+    
+    
+#else 	/* C style interface */
+
+    typedef struct IGPUPHardResetVtbl
+    {
+        BEGIN_INTERFACE
+        
+        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
+        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
+            IGPUPHardReset * This,
+            /* [in] */ REFIID riid,
+            /* [annotation][iid_is][out] */ 
+            _COM_Outptr_  void **ppvObject);
+        
+        DECLSPEC_XFGVIRT(IUnknown, AddRef)
+        ULONG ( STDMETHODCALLTYPE *AddRef )( 
+            IGPUPHardReset * This);
+        
+        DECLSPEC_XFGVIRT(IUnknown, Release)
+        ULONG ( STDMETHODCALLTYPE *Release )( 
+            IGPUPHardReset * This);
+        
+        DECLSPEC_XFGVIRT(IGPUPHardReset, ResetGpupBegin)
+        HRESULT ( STDMETHODCALLTYPE *ResetGpupBegin )( 
+            IGPUPHardReset * This,
+            /* [in] */ PLUID DeviceLuid,
+            /* [in] */ GPUP_HARD_RESET_FLAGS Flags);
+        
+        DECLSPEC_XFGVIRT(IGPUPHardReset, ResetGpupEnd)
+        HRESULT ( STDMETHODCALLTYPE *ResetGpupEnd )( 
+            IGPUPHardReset * This,
+            /* [in] */ PLUID DeviceLuid,
+            /* [in] */ GPUP_HARD_RESET_FLAGS Flags);
+        
+        END_INTERFACE
+    } IGPUPHardResetVtbl;
+
+    interface IGPUPHardReset
+    {
+        CONST_VTBL struct IGPUPHardResetVtbl *lpVtbl;
+    };
+
+    
+
+#ifdef COBJMACROS
+
+
+#define IGPUPHardReset_QueryInterface(This,riid,ppvObject)	\
+    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
+
+#define IGPUPHardReset_AddRef(This)	\
+    ( (This)->lpVtbl -> AddRef(This) ) 
+
+#define IGPUPHardReset_Release(This)	\
+    ( (This)->lpVtbl -> Release(This) ) 
+
+
+#define IGPUPHardReset_ResetGpupBegin(This,DeviceLuid,Flags)	\
+    ( (This)->lpVtbl -> ResetGpupBegin(This,DeviceLuid,Flags) ) 
+
+#define IGPUPHardReset_ResetGpupEnd(This,DeviceLuid,Flags)	\
+    ( (This)->lpVtbl -> ResetGpupEnd(This,DeviceLuid,Flags) ) 
+
+#endif /* COBJMACROS */
+
+
+#endif 	/* C style interface */
+
+
+
+
+#endif 	/* __IGPUPHardReset_INTERFACE_DEFINED__ */
 
 
 /* Additional Prototypes for ALL interfaces */

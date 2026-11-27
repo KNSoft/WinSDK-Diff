@@ -453,6 +453,7 @@ typedef enum _WDI_PHY_TYPE
     WDI_PHY_TYPE_DMG = 9,    // 11ad
     WDI_PHY_TYPE_HE = 10,    // 11ax
     WDI_PHY_TYPE_EHT = 11,   // 11be
+    WDI_PHY_TYPE_UHR = 12,   // 11bn
     WDI_PHY_TYPE_IHV_START = 0x80000000,
     WDI_PHY_TYPE_IHV_END = 0xffffffff,
 } WDI_PHY_TYPE;
